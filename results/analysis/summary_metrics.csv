@@ -1,0 +1,10 @@
+configuration,model,total,correct,covered,accuracy,coverage,conditional_accuracy
+C1,qwen2.5:3b,30,17,30,56.67,100.0,56.67
+C1,qwen2.5:7b,30,19,30,63.33,100.0,63.33
+C2,qwen2.5:3b,30,6,9,20.0,30.0,66.67
+C2,qwen2.5:7b,30,9,14,30.0,46.67,64.29
+C2-Controlled,qwen2.5:3b,30,6,9,20.0,30.0,66.67
+C2-Controlled,qwen2.5:7b,30,9,14,30.0,46.67,64.29
+C3,qwen2.5:3b,30,8,12,26.67,40.0,66.67
+C3,qwen2.5:7b,30,11,17,36.67,56.67,64.71
+C4,Gold FOL,30,28,30,93.33,100.0,93.33

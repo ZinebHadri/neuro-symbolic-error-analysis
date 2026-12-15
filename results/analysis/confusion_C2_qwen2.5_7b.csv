@@ -1,0 +1,4 @@
+expected,True,False,Unknown,INCONSISTENT,UNRESOLVED
+True,3,0,3,0,4
+False,0,1,2,0,7
+Unknown,0,0,5,1,4

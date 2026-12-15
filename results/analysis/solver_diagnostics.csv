@@ -1,0 +1,99 @@
+configuration,model,solver_check,status,count
+C2,qwen2.5:3b,positive_proof,UNRESOLVED,20
+C2,qwen2.5:3b,positive_proof,NOT_PROVED,7
+C2,qwen2.5:3b,positive_proof,PROVED,2
+C2,qwen2.5:3b,positive_proof,NOT_RUN_OR_MISSING,1
+C2,qwen2.5:3b,negative_proof,UNRESOLVED,20
+C2,qwen2.5:3b,negative_proof,NOT_PROVED,9
+C2,qwen2.5:3b,negative_proof,NOT_RUN_OR_MISSING,1
+C2,qwen2.5:3b,positive_model,UNRESOLVED,20
+C2,qwen2.5:3b,positive_model,MODEL_FOUND,9
+C2,qwen2.5:3b,positive_model,NOT_RUN_OR_MISSING,1
+C2,qwen2.5:3b,negative_model,UNRESOLVED,22
+C2,qwen2.5:3b,negative_model,MODEL_FOUND,7
+C2,qwen2.5:3b,negative_model,NOT_RUN_OR_MISSING,1
+C2,qwen2.5:7b,positive_proof,UNRESOLVED,13
+C2,qwen2.5:7b,positive_proof,NOT_PROVED,12
+C2,qwen2.5:7b,positive_proof,PROVED,4
+C2,qwen2.5:7b,positive_proof,ERROR,1
+C2,qwen2.5:7b,negative_proof,NOT_PROVED,13
+C2,qwen2.5:7b,negative_proof,UNRESOLVED,13
+C2,qwen2.5:7b,negative_proof,PROVED,3
+C2,qwen2.5:7b,negative_proof,ERROR,1
+C2,qwen2.5:7b,positive_model,UNRESOLVED,15
+C2,qwen2.5:7b,positive_model,MODEL_FOUND,13
+C2,qwen2.5:7b,positive_model,TIMEOUT,1
+C2,qwen2.5:7b,positive_model,ERROR,1
+C2,qwen2.5:7b,negative_model,UNRESOLVED,18
+C2,qwen2.5:7b,negative_model,MODEL_FOUND,11
+C2,qwen2.5:7b,negative_model,ERROR,1
+C2-Controlled,qwen2.5:3b,positive_proof,ERROR,20
+C2-Controlled,qwen2.5:3b,positive_proof,NOT_PROVED,7
+C2-Controlled,qwen2.5:3b,positive_proof,PROVED,2
+C2-Controlled,qwen2.5:3b,positive_proof,NOT_RUN_OR_MISSING,1
+C2-Controlled,qwen2.5:3b,negative_proof,ERROR,20
+C2-Controlled,qwen2.5:3b,negative_proof,NOT_PROVED,9
+C2-Controlled,qwen2.5:3b,negative_proof,NOT_RUN_OR_MISSING,1
+C2-Controlled,qwen2.5:3b,positive_model,ERROR,20
+C2-Controlled,qwen2.5:3b,positive_model,MODEL_FOUND,9
+C2-Controlled,qwen2.5:3b,positive_model,NOT_RUN_OR_MISSING,1
+C2-Controlled,qwen2.5:3b,negative_model,ERROR,20
+C2-Controlled,qwen2.5:3b,negative_model,MODEL_FOUND,7
+C2-Controlled,qwen2.5:3b,negative_model,UNRESOLVED,2
+C2-Controlled,qwen2.5:3b,negative_model,NOT_RUN_OR_MISSING,1
+C2-Controlled,qwen2.5:7b,positive_proof,ERROR,14
+C2-Controlled,qwen2.5:7b,positive_proof,NOT_PROVED,12
+C2-Controlled,qwen2.5:7b,positive_proof,PROVED,4
+C2-Controlled,qwen2.5:7b,negative_proof,ERROR,14
+C2-Controlled,qwen2.5:7b,negative_proof,NOT_PROVED,13
+C2-Controlled,qwen2.5:7b,negative_proof,PROVED,3
+C2-Controlled,qwen2.5:7b,positive_model,ERROR,14
+C2-Controlled,qwen2.5:7b,positive_model,MODEL_FOUND,13
+C2-Controlled,qwen2.5:7b,positive_model,UNRESOLVED,2
+C2-Controlled,qwen2.5:7b,positive_model,TIMEOUT,1
+C2-Controlled,qwen2.5:7b,negative_model,ERROR,14
+C2-Controlled,qwen2.5:7b,negative_model,MODEL_FOUND,11
+C2-Controlled,qwen2.5:7b,negative_model,UNRESOLVED,5
+C3,qwen2.5:3b,positive_proof,ERROR,13
+C3,qwen2.5:3b,positive_proof,NOT_PROVED,9
+C3,qwen2.5:3b,positive_proof,NOT_RUN_OR_MISSING,5
+C3,qwen2.5:3b,positive_proof,PROVED,3
+C3,qwen2.5:3b,negative_proof,ERROR,13
+C3,qwen2.5:3b,negative_proof,NOT_PROVED,11
+C3,qwen2.5:3b,negative_proof,NOT_RUN_OR_MISSING,5
+C3,qwen2.5:3b,negative_proof,PROVED,1
+C3,qwen2.5:3b,positive_model,ERROR,13
+C3,qwen2.5:3b,positive_model,MODEL_FOUND,11
+C3,qwen2.5:3b,positive_model,NOT_RUN_OR_MISSING,5
+C3,qwen2.5:3b,positive_model,UNRESOLVED,1
+C3,qwen2.5:3b,negative_model,ERROR,13
+C3,qwen2.5:3b,negative_model,MODEL_FOUND,9
+C3,qwen2.5:3b,negative_model,NOT_RUN_OR_MISSING,5
+C3,qwen2.5:3b,negative_model,UNRESOLVED,3
+C3,qwen2.5:7b,positive_proof,NOT_PROVED,14
+C3,qwen2.5:7b,positive_proof,NOT_RUN_OR_MISSING,6
+C3,qwen2.5:7b,positive_proof,PROVED,5
+C3,qwen2.5:7b,positive_proof,ERROR,5
+C3,qwen2.5:7b,negative_proof,NOT_PROVED,15
+C3,qwen2.5:7b,negative_proof,NOT_RUN_OR_MISSING,6
+C3,qwen2.5:7b,negative_proof,ERROR,5
+C3,qwen2.5:7b,negative_proof,PROVED,4
+C3,qwen2.5:7b,positive_model,MODEL_FOUND,15
+C3,qwen2.5:7b,positive_model,NOT_RUN_OR_MISSING,6
+C3,qwen2.5:7b,positive_model,ERROR,5
+C3,qwen2.5:7b,positive_model,UNRESOLVED,3
+C3,qwen2.5:7b,positive_model,TIMEOUT,1
+C3,qwen2.5:7b,negative_model,MODEL_FOUND,13
+C3,qwen2.5:7b,negative_model,UNRESOLVED,6
+C3,qwen2.5:7b,negative_model,NOT_RUN_OR_MISSING,6
+C3,qwen2.5:7b,negative_model,ERROR,5
+C4,Gold FOL,positive_proof,NOT_PROVED,20
+C4,Gold FOL,positive_proof,PROVED,10
+C4,Gold FOL,negative_proof,NOT_PROVED,22
+C4,Gold FOL,negative_proof,PROVED,8
+C4,Gold FOL,positive_model,MODEL_FOUND,22
+C4,Gold FOL,positive_model,UNRESOLVED,7
+C4,Gold FOL,positive_model,TIMEOUT,1
+C4,Gold FOL,negative_model,MODEL_FOUND,20
+C4,Gold FOL,negative_model,UNRESOLVED,9
+C4,Gold FOL,negative_model,TIMEOUT,1

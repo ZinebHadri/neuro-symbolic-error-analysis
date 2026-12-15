@@ -1,0 +1,28 @@
+configuration,model,expected,accuracy
+C1,qwen2.5:3b,False,70.0
+C1,qwen2.5:3b,True,20.0
+C1,qwen2.5:3b,Unknown,80.0
+C1,qwen2.5:7b,False,70.0
+C1,qwen2.5:7b,True,70.0
+C1,qwen2.5:7b,Unknown,50.0
+C2,qwen2.5:3b,False,0.0
+C2,qwen2.5:3b,True,20.0
+C2,qwen2.5:3b,Unknown,40.0
+C2,qwen2.5:7b,False,10.0
+C2,qwen2.5:7b,True,30.0
+C2,qwen2.5:7b,Unknown,50.0
+C2-Controlled,qwen2.5:3b,False,0.0
+C2-Controlled,qwen2.5:3b,True,20.0
+C2-Controlled,qwen2.5:3b,Unknown,40.0
+C2-Controlled,qwen2.5:7b,False,10.0
+C2-Controlled,qwen2.5:7b,True,30.0
+C2-Controlled,qwen2.5:7b,Unknown,50.0
+C3,qwen2.5:3b,False,10.0
+C3,qwen2.5:3b,True,30.0
+C3,qwen2.5:3b,Unknown,40.0
+C3,qwen2.5:7b,False,20.0
+C3,qwen2.5:7b,True,40.0
+C3,qwen2.5:7b,Unknown,50.0
+C4,Gold FOL,False,80.0
+C4,Gold FOL,True,100.0
+C4,Gold FOL,Unknown,100.0

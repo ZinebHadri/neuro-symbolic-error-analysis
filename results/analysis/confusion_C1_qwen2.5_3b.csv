@@ -1,0 +1,4 @@
+expected,True,False,Unknown
+True,2,0,8
+False,0,7,3
+Unknown,0,2,8

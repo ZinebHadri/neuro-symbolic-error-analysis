@@ -1,0 +1,622 @@
+[
+    {
+        "premises": [
+            "All growth companies’ stocks are volatile.",
+            "If the stock price is volatile, then it is not suitable for a retirement fund.",
+            "Some companies’ stocks are growth companies’ stocks.",
+            "All mature companies’ stocks are suitable for a retirement fund.",
+            "KO is a mature company’s stock."
+        ],
+        "premises-FOL": [
+            "∀x (GrowthCompanies’Stocks(x) → PriceVolatile(x))",
+            " ∀x (PriceVolatile(x) → ¬SuitableForRetirementRund(x)) ",
+            " ∃x (Companies’Stocks(x) ∧ GrowthCompanies’Stocks(x))",
+            " ∀x (MatureCompanies’Stocks(x) → SuitableForRetirementRund(x))",
+            " MatureCompanies’Stocks(kO)"
+        ],
+        "conclusion": "KO is a company stock.",
+        "conclusion-FOL": "Companies’Stocks(kO)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "All people who have a wedding are people who have at least one child.",
+            "All people who travel to Paris for their honeymoon are people who have a wedding.",
+            "All weddings that occur in July belong to people who travel to Paris for their honeymoon.",
+            "Some weddings in July are well-attended.",
+            "If John has at least one child, then John does not travel to Paris for his honeymoon and does not have a wedding.",
+            "If John has a wedding that is well-attended, then John has a wedding in July or, if not, then John travels to Paris for their honeymoon. "
+        ],
+        "premises-FOL": [
+            "∀x (Wedding(x) → Child(x))",
+            "∀x (Paris(x) → Wedding(x))",
+            "∀x (July(x) → Paris(x))",
+            "∃x (July(x) ∧ WellAttended(x))",
+            "Child(john) → ¬(Paris(john) ∧ Wedding(john))",
+            "WellAttended(john) → July(john) ⊕ Paris(john)"
+        ],
+        "conclusion": "John has at least one child.",
+        "conclusion-FOL": "Child(john)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "A person is either a Grand Slam champion or an Oscar-nominated actor.",
+            "All people who are Grand Slam champions are professional tennis players.",
+            "All Oscar-nominated actors are celebrities.",
+            "All professional tennis players are athletes.",
+            "If a person is a celebrity then they are well paid.",
+            "If a person is an athlete then they are famous.",
+            "All well-paid people live in tax havens.",
+            "If Djokovic is famous and is an athlete, then Djokovic lives in well paid."
+        ],
+        "premises-FOL": [
+            "∀x (GrandSlamChampion(x) ⊕ OscarNominatedActor(x))",
+            "∀x (GrandSlamChampion(x) → ProfessionalTennisPlayer(x))",
+            "∀x (OscarNominatedActor(x) → Celebrity(x))",
+            "∀x (ProfessionalTennisPlayer(x) → Athlete(x))",
+            "∀x (Celebrity(x) → WellPaid(x))",
+            "∀x (Athlete(x) → Famous(x))",
+            "∀x (WellPaid(x) → LivesInTaxHaven(x))",
+            "Famous(djokovic) ∧ Athlete(djokovic) → LivesInTaxHaven(djokovic)"
+        ],
+        "conclusion": "Djokovic lives in a tax haven.",
+        "conclusion-FOL": "LivesInTaxHaven(djokovic)",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "If people are twins or triplets, then they spend a lot of time hanging out with and playing with their siblings.",
+            "If people have siblings who are the same age, then they are twins or triplets.",
+            "If people complain often about annoying siblings, then they have siblings who are the same age.",
+            "If people do not live at home regularly, then they do not develop strong bonds with their family members.",
+            "If people spend a lot of time hanging out with and playing with their siblings, then they often did not live at home regularly.",
+            "Luke is either both a twin or triplet and develops strong bonds with his family members, or he neither is a twin or triplet nor develops strong bonds with his family members.   "
+        ],
+        "premises-FOL": [
+            "∀x (TwinTriplet(x) → Playing(x))",
+            "∀x (SameAge(x) → TwinTriplet(x))",
+            "∀x (Complain(x) → SameAge(x))",
+            "∀x (NotHome(x) → ¬StrongBonds(x))",
+            "∀x (Playing(x) → NotHome(x))",
+            "(TwinTriplet(luke) ∧ StrongBonds(luke)) ⊕ (¬TwinTriplet(luke) ∧ ¬StrongBonds(luke))"
+        ],
+        "conclusion": "Luke spends a lot of time hanging out and playing with his siblings.",
+        "conclusion-FOL": "Playing(luke)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "Robert Lewandowski is a striker.",
+            "[BG] Strikers are soccer players.",
+            "Robert Lewandowski left Bayern Munchen.",
+            "[BG] If a player left a team they no longer play for that team."
+        ],
+        "premises-FOL": [
+            "IsStriker(robertLewandowski)",
+            "∀x (IsStriker(x) → IsSoccerPlayer(x))",
+            "LeftTeam(robertLewandowski, bayernMunchen)",
+            "∀x ∀y (LeftTeam(x, y) → ¬PlaysForTeam(x, y))"
+        ],
+        "conclusion": "Robert Lewandowski plays for Bayern Munchen.",
+        "conclusion-FOL": "PlaysForTeam(robertLewandowski, bayernMunchen)",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "Symphony No. 9 is a music piece.",
+            "Composers write music pieces.",
+            "Beethoven wrote Symphony No. 9.",
+            "Vienna Music Society premiered Symphony No. 9.",
+            "Vienna Music Society is an orchestra.",
+            "Beethoven leads the Vienna Music Society.",
+            "Orchestras are led by conductors."
+        ],
+        "premises-FOL": [
+            "MusicPiece(symphony9)",
+            "∀x ∀y ((MusicPiece(x) ∧ Writtenby(x, y)) → Composer(y))",
+            "Writtenby(symphony9, beethoven)",
+            "Premiered(viennamusicsociety, symphony9)",
+            "Orchestra(viennamusicsociety)",
+            "Lead(beethoven, viennamusicsociety)",
+            "∀x ∀y ((Orchestra(x) ∧ Lead(y, x)) → Conductor(y))"
+        ],
+        "conclusion": "Some orchestras premiered music pieces.",
+        "conclusion-FOL": "∃x ∃y (Orchestra(x) ∧ MusicPiece(y) ∧ Premiered(x, y))",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "New Vessel Press is a publishing house which specializes in translating foreign literature into English.",
+            "All of New Vessel Press's published books are in English.",
+            "Neapolitan Chronicles is a book published by New Vessel Press.",
+            "Neapolitan Chronicles was translated from Italian.",
+            "Palace of Flies is a book published by New Vessel Press."
+        ],
+        "premises-FOL": [
+            "PublishingHouse(newvesselpress) ∧ SpecializesIn(newvessel, translatingforeignliteratureintoenglish)",
+            "∀x (Book(x) ∧ PublishedBy(x, newvesselpress) → In(x, english))",
+            "Book(neapolitanchronicles) ∧ PublishedBy(neapolitanchronicles, newvesselpress)",
+            "TranslatedFrom(neapolitanchronicles, italian)",
+            "Book(palaceofflies) ∧ PublishedBy(palaceofflies, newvesselpress)"
+        ],
+        "conclusion": "Palace of Flies was translated from Italian.",
+        "conclusion-FOL": "TranslatedFrom(palaceofflies, italian)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "Machine Learning algorithms can be categorized as supervised learning, unsupervised learning, and reinforcement learning.",
+            "Unsupervised learning doesn't require labelled data.",
+            "The state-of-the-art text summarization model is trained with machine learning algorithms.",
+            "Reinforcement learning is not used to train the state-of-the-art text summarization model.",
+            "The Machine Learning algorithm for training text summarization model requires labelled data."
+        ],
+        "premises-FOL": [
+            "MLAlgorithm(supervisedLearning) ∨ MLAlgorithm(unsupervisedLearning) ∨ MLAlgorithm(reinforcementLearning)",
+            "¬RequireLabelledData(unsupervisedLearning)",
+            "TrainTextSumModel(supervisedLearning) ∨ TrainTextSumModel(unsupervisedLearning) ∨ TrainTextSumModel(reinforcementLearning)",
+            "¬TrainTextSumModel(reinforcementLearning)",
+            "∀x ((MLAlgorithm(x) ∧ TrainTextSumModel(x)) → RequireLabelledData(x))"
+        ],
+        "conclusion": "Unsupervised learning is used to train the state-of-the-art text summarization model.",
+        "conclusion-FOL": "TrainTextSumModel(unsupervisedLearning)",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "[BG] There are four seasons in a year: Spring, Summer, Fall, and Winter.",
+            "All students who want to have a long vacation love summer the most.",
+            "Emma's favorite season is summer.",
+            "Mia's favorite season is not the same as Emma's. ",
+            "James wants to have a long vacation."
+        ],
+        "premises-FOL": [
+            "Season(spring) ∨ Season(summer) ∨ Season(fall) ∨ Season(winter)",
+            "∀x (WantlongVacation(x) → Love(x, summer))",
+            "Love(emma, summer)",
+            "¬Love(mia, emma)",
+            "WantlongVacation(james)"
+        ],
+        "conclusion": "James's favorite season is summer.",
+        "conclusion-FOL": "Love(james, summer)",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "Monkeypox is an infectious disease caused by the monkeypox virus.",
+            "Monkeypox virus can occur in certain animals, including humans.",
+            "Humans are mammals.",
+            "Mammals are animals.",
+            "Symptons of Monkeypox include fever, headache, muscle pains, feeling tired, and so on.",
+            "People feel tired when they get a glu."
+        ],
+        "premises-FOL": [
+            "∃x (OccurMonkeypoxVirus(x) ∧ GetMonkeypox(x))",
+            "∃x (Animal(x) ∧ OccurMonkeypoxVirus(x))",
+            "∀x (Human(x) → Mammal(x))",
+            "∀x (Mammal(x) → Animal(x))",
+            "∃x (GetMonkeypox(x) ∧ (Fever(x) ∨ Headache(x) ∨ MusclePain(x) ∨ Tired(x)))",
+            "∀x (Human(x) ∧ Flu(x) → Tired(x))"
+        ],
+        "conclusion": "There is an animal.",
+        "conclusion-FOL": "∃x (Animal(x))",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "All cats are mammals.",
+            "Some pets are not mammals."
+        ],
+        "premises-FOL": [
+            "∀x (Cat(x) → Mammal(x))",
+            "∃x (Pet(x) ∧ ¬Mammal(x))"
+        ],
+        "conclusion": "No pets are cats.",
+        "conclusion-FOL": "∀x (Pet(x) → ¬Cat(x))",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "No digital media are analog.",
+            "Every printed text is analog.",
+            "All streaming services are digital.",
+            "If an object is a hardcover book then it is printed text.",
+            "If 1984 is a streaming service, then 1984 is a hardcover book."
+        ],
+        "premises-FOL": [
+            "∀x (Digital(x) → ¬Analog(x))",
+            "∀x (PrintedText(x) → Analog(x))",
+            "∀x (StreamingService(x) → Digital(x))",
+            "∀x (HardcoverBook(x) → PrintedText(x))",
+            "StreamingService(y1984) → HardcoverBook(y1984)"
+        ],
+        "conclusion": "1984 is a streaming service.",
+        "conclusion-FOL": "StreamingService(y1984)",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "All mammals are animals.",
+            "All monkeys are mammals. ",
+            "An animal is either a monkey or a bird.",
+            "All birds fly.",
+            "All animals breathe.",
+            "If something can fly, then it has wings.",
+            "If Rock is neither a fly nor a bird, then Rock neither flies nor breathes."
+        ],
+        "premises-FOL": [
+            "∀x  (Mammal (x)→  Animal (x))",
+            "∀x  (Monkey (x)→  Mammal (x))",
+            "∀x ( Monkey (x) ∨  Bird (x))",
+            "∀x  (Bird (x)→  Fly (x))",
+            "∀x  (Animal (x)→  Breathe (x))",
+            "∀x  (Fly (x)→  HaveWings (x))",
+            "¬ Fly (rock) ∧ ¬ Bird (rock) → ¬ Fly (rock) ∧ ¬ Breathe (rock) "
+        ],
+        "conclusion": "Rock does not have wings.",
+        "conclusion-FOL": "¬ HaveWings(rock)",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "Robert Lewandowski is a striker.",
+            "[BG] Strikers are soccer players.",
+            "Robert Lewandowski left Bayern Munchen.",
+            "[BG] If a player left a team they no longer play for that team."
+        ],
+        "premises-FOL": [
+            "IsStriker(robertLewandowski)",
+            "∀x (IsStriker(x) → IsSoccerPlayer(x))",
+            "LeftTeam(robertLewandowski, bayernMunchen)",
+            "∀x ∀y (LeftTeam(x, y) → ¬PlaysForTeam(x, y))"
+        ],
+        "conclusion": "Robert Lewandowski is a star.",
+        "conclusion-FOL": "IsSoccerStar(robertLewandowski)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "Ailton Silva, born in 1995, is commonly known as Ailton.",
+            "Ailton is a football player who was loaned out to Braga.",
+            "Ailton Silva is a Brazillian footballer who plays for Nautico.",
+            "Nautico is a football club along with Braga.",
+            "Fluminense is a football club."
+        ],
+        "premises-FOL": [
+            "BornIn(ailtonsilva, y1995) ∧ CommonlyKnownAs(ailtonsilva, ailton)",
+            "FootballPlayer(ailton) ∧ LoanedTo(ailton, braga)",
+            "Brazilian(ailtonsilva) ∧ Footballplayer(ailtonsilva) ∧ PlaysFor(ailtonsilva, nautico)",
+            "FootballClub(nautico) ∧ FootballClub(braga)",
+            "FootballClub(fluminense)"
+        ],
+        "conclusion": "Ailton was not loaned out to a football club.",
+        "conclusion-FOL": "∀x (FootballClub(x) → ¬LoanedTo(ailton, x))",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "If George likes music, he wants to compose.",
+            "If George has access to a program, he can compose.",
+            "If George can compose and wants to compose, he will compose."
+        ],
+        "premises-FOL": [
+            "LikesMusic(george) → WantsToCompose(george)",
+            "AccesstoProgram(george) → CanCompose(george)",
+            "(WantsToCompose(george) ∧ CanCompose(george)) → WillCompose(george)"
+        ],
+        "conclusion": "If George will not compose, George can not compose.",
+        "conclusion-FOL": "¬WantsToCompose(george) → ¬WillCompose(george)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "If a man is taller than another man, the taller one can block the other's shooting.",
+            "Michael is a man who is taller than everyone else in his class.",
+            "If person x is taller than person y, and person y is taller than person z, than x is taller than z",
+            "Peter is a man who is taller than Michael.",
+            "Michael can block any shooting from a person as long as the person does not jump when shooting.",
+            "Michael cannot block Windy's shooting.",
+            "Every shooter who can jump when shooting is a great shooter."
+        ],
+        "premises-FOL": [
+            "∀x ∀y (IsMan(x) ∧ IsMan(y) ∧ Taller(x, y) → CanBlock(x, y))",
+            "∀x (IsMan(x) ∧ SameClass(x, michael) ∧ ¬Be(x, michael) → Taller(michael, x))",
+            "∀x ∀y ∀z ((Taller(x, y) ∧ Taller(y, z)) → Taller(x, z))",
+            "IsMan(peter) ∧ Taller(peter, michael)",
+            "∀x (¬JumpWhenShooting(x) → CanBlock(michael, x))",
+            "¬CanBlock(michael, windy)",
+            "∀x (JumpWhenShooting(x) → GreatShooter(x))"
+        ],
+        "conclusion": "Peter is shorter than a man in Michael's class.",
+        "conclusion-FOL": "∃x (IsMan(x) ∧ SameClass(x, michael) ∧ ¬Be(x, michael) ∧ ¬Taller(peter, x))",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild",
+            "turkey, Rio Grande wild turkey, and Ocellated wild turkey.",
+            "Tom is not an Eastern wild turkey.",
+            "Tom is not an Osceola wild turkey.",
+            "Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.",
+            "Tom is a wild turkey."
+        ],
+        "premises-FOL": [
+            "∀x (WildTurkey(x) → (Eastern(x) ∨ Osceola(x) ∨ Goulds(x) ∨ Merriams(x) ∨ Riogrande(x) ∨ Ocellated(x)))",
+            "¬(WildTurkey(tom) ∧ Eastern(tom))",
+            "¬(WildTurkey(tom) ∧ Osceola(tom))",
+            "WildTurkey(tom) → ¬(Goulds(tom) ∨ Merriams(tom) ∨ Riogrande(tom))",
+            "WildTurkey(tom)"
+        ],
+        "conclusion": "Tom is an Ocellated wild turkey.",
+        "conclusion-FOL": "Ocellated(tom)",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "Breeding back is a form of artificial selection by the deliberate selective breeding of domestic animals.",
+            "Heck cattle were bred-back in the 1920s to resemble the aurochs.",
+            "[BG] Heck cattle are animals.",
+            "[BG] Aurochs are animals.",
+            "Some animals to be bred-back resemble animals that are extinct."
+        ],
+        "premises-FOL": [
+            "∀x ∀y (BreedingBack(x, y) → ArtificiallySelect(x))",
+            "∃x ∃y (HeckCattle(x) ∧ Aurochs(y) ∧ BreedingBack(x, y))",
+            "∀x (HeckCattle(x) → Animal(x))",
+            "∀x (Aurochs(x) → Animal(x))",
+            "∃x ∃y (Animal(x) ∧ Animal(y) ∧ BreedingBack(x, y) ∧ Extinct(y))"
+        ],
+        "conclusion": "Some Heck cattle are artificially selected.",
+        "conclusion-FOL": "∃x (HeckCattle(x) ∧ ArtificiallySelect(x))",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "Heinrich Scmidt was a Nazi German politician. ",
+            "Heeinrich Scmidt was also a member of the Prussian State Parliament and the Nazi Reichstag."
+        ],
+        "premises-FOL": [
+            "From(heinrichScmidt, naziGermany) ∧ Politician(heinrichScmidt)",
+            "Member(heinrichScmidt, prussianStateParliament) ∧ Member(heinrichScmidt, naziReichstag)"
+        ],
+        "conclusion": "No politicans are part of the Nazi Reichstag.",
+        "conclusion-FOL": "∀x (Politician(x) → ¬Member(x, naziReichstag))",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "If people work in student jobs on campus, then they need to earn money to help pay for their college tuition.",
+            "If people order takeout frequently in college, then they work in student jobs on campus.",
+            "People either order takeout frequently in college or enjoy the dining hall meals and recipes.",
+            "If people enjoy the dining hall meals and recipes, then they are not picky eaters.",
+            "If people enjoy the dining hall meals and recipes, then they spend a lot of their time eating and catching up with friends in the campus dining halls.",
+            "If Mary works in student jobs on campus and needs to earn money to help pay for her college tuition, then Mary is neither picky nor needs to earn money to help pay for her college tuition."
+        ],
+        "premises-FOL": [
+            "∀x (StudentJobs(x) → Tuition(x))",
+            "∀x (Takeout(x) → StudentJobs(x))",
+            "∀x (Takeout(x) ∨ DiningHall(x))",
+            "∀x (DiningHall(x) → NotPicky(x))",
+            "∀x (DiningHall(x) → Eating(x))",
+            "StudentJobs(mary) ∧ Tuition(mary) → ¬(NotPicky(mary) ∨ Tuition(mary))"
+        ],
+        "conclusion": "Mary needs to earn money to help pay for her college tuition.",
+        "conclusion-FOL": "Tuition(mary)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "All aliens are extraterrestrial.",
+            "If someone is from Mars, then they are aliens.",
+            "No extraterrestrial is human.",
+            "Everyone from Earth is a human.",
+            "Marvin cannot be from Earth and from Mars.",
+            "If Marvin is not from Earth, then Marvin is an extraterrestrial."
+        ],
+        "premises-FOL": [
+            "∀x (Alien(x) → Extraterrestrial(x))",
+            "∀x (FromMars(x) → Alien(x))",
+            "∀x (Extraterrestrial(x) → ¬Human(x))",
+            "∀x (FromEarth(x) → Human(x))",
+            "¬FromEarth(marvin) ∧ ¬FromMars(marvin)",
+            "¬FromEarth(marvin) → Extraterrestrial(marvin)"
+        ],
+        "conclusion": "Marvin is an alien.",
+        "conclusion-FOL": "Alien(marvin)",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "All Romance languages are Indo-European languages.",
+            "The Romance languages are a language family.",
+            "All languages within a language family are related to each other.",
+            "French and Spanish are both Romance languages.",
+            "German is related to Spanish.",
+            "Basque is not related to any other language."
+        ],
+        "premises-FOL": [
+            "∀x (RomanceLanguage(x) → IndoEuropeanLanguage(x))",
+            "∀x (RomanceLanguage(x) → MemberOf(x, romancefamily))",
+            "∀x ∀y ∀z ((MemberOf(x, z) ∧ MemberOf(y, z)) → (Related(x, y) ∧ Related(y, x)))",
+            "RomanceLanguage(french) ∧ RomanceLanguage(spanish)",
+            "Related(german, spanish)",
+            "∀x (¬Related(basque, x))"
+        ],
+        "conclusion": "German is a Romance language.",
+        "conclusion-FOL": "RomanceLanguage(german)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "All Romance languages are Indo-European languages.",
+            "The Romance languages are a language family.",
+            "All languages within a language family are related to each other.",
+            "French and Spanish are both Romance languages.",
+            "German is related to Spanish.",
+            "Basque is not related to any other language."
+        ],
+        "premises-FOL": [
+            "∀x (RomanceLanguage(x) → IndoEuropeanLanguage(x))",
+            "∀x (RomanceLanguage(x) → MemberOf(x, romancefamily))",
+            "∀x ∀y ∀z ((MemberOf(x, z) ∧ MemberOf(y, z)) → (Related(x, y) ∧ Related(y, x)))",
+            "RomanceLanguage(french) ∧ RomanceLanguage(spanish)",
+            "Related(german, spanish)",
+            "∀x (¬Related(basque, x))"
+        ],
+        "conclusion": "Basque is a Romance language.",
+        "conclusion-FOL": "RomanceLanguage(basque)",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "Natural language processing tasks can be categorized as either language generation task or language understanding task.",
+            "If the output of a natural language processing task is a text sequence, then it is a language generation task.",
+            "Machine translation is a natural language processing task.",
+            "The output of machine translation is a text sequence."
+        ],
+        "premises-FOL": [
+            "∀x (NLP(x) → NLG(x) ⊕ NLU(x))",
+            "∀x (NLP(x) ∧ OutputSequence(x) → NLG(x))",
+            "NLP(machineTranslation)",
+            "OutputSequence(machineTranslation)"
+        ],
+        "conclusion": "Machine translation is a language generation task.",
+        "conclusion-FOL": "NLG(machineTranslation)",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "If the restaurant is listed in Yelp’s recommendations, then the restaurant does not receive many negative reviews.",
+            "All restaurants with a rating greater than 9 are listed in Yelp’s recommendations.",
+            "Some restaurants that do not provide take-out service receive many negative reviews.",
+            "All restaurants that are popular among local residents have ratings greater than 9.",
+            "Subway has a rating greater than 9 or is popular among local residents."
+        ],
+        "premises-FOL": [
+            "∀x (YelpRecommendation(x) → ¬NegativeReview(x))",
+            "∀x (RatingGreaterThan9(x) → YelpRecommendation(x))",
+            "∃x (NoTakeOutService(x) ∧ NegativeReview(x))",
+            "∀x (PopularAmongLocalResidents(x) → RatingGreaterThan9(x))",
+            "RatingGreaterThan9(subway) ⊕ PopularAmongLocalResidents(subway)"
+        ],
+        "conclusion": "Subway provides take-out service and does not receive many negative reviews.",
+        "conclusion-FOL": "¬(NoTakeOutService(subway) ∧ NegativeReview(subway))",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild",
+            "turkey, Rio Grande wild turkey, and Ocellated wild turkey.",
+            "Tom is not an Eastern wild turkey.",
+            "Tom is not an Osceola wild turkey.",
+            "Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.",
+            "Tom is a wild turkey."
+        ],
+        "premises-FOL": [
+            "∀x (WildTurkey(x) → (Eastern(x) ∨ Osceola(x) ∨ Goulds(x) ∨ Merriams(x) ∨ Riogrande(x) ∨ Ocellated(x)))",
+            "¬(WildTurkey(tom) ∧ Eastern(tom))",
+            "¬(WildTurkey(tom) ∧ Osceola(tom))",
+            "WildTurkey(tom) → ¬(Goulds(tom) ∨ Merriams(tom) ∨ Riogrande(tom))",
+            "WildTurkey(tom)"
+        ],
+        "conclusion": "Tom is an Eastern wild turkey.",
+        "conclusion-FOL": "Eastern(tom)",
+        "label": "False",
+        "original_label": "False"
+    },
+    {
+        "premises": [
+            "If people perform in school talent shows often, then they attend and are very engaged with school events.",
+            "People either perform in school talent shows often or are inactive and disinterested members of their community.",
+            "If people chaperone high school dances, then they are not students who attend the school.",
+            "All people who are inactive and disinterested members of their community chaperone high school dances.",
+            "All young children and teenagers who wish to further their academic careers and educational opportunities are students who attend the school.",
+            "Bonnie either both attends and is very engaged with school events and is a student who attends the school, or she neither attends and is very engaged with school events nor is a student who attends the school. "
+        ],
+        "premises-FOL": [
+            "∀x (TalentShows(x) → Engaged(x))",
+            "∀x (TalentShows(x) ∨ Inactive(x))",
+            "∀x (Chaperone(x) → ¬Students(x))",
+            "∀x (Inactive(x) → Chaperone(x))",
+            "∀x (AcademicCareer(x) → Students(x))",
+            "(Engaged(bonnie) ∧ Students(bonnie)) ⊕ (¬Engaged(bonnie) ∧ ¬Students(bonnie))"
+        ],
+        "conclusion": "Bonnie performs in school talent shows often.",
+        "conclusion-FOL": "Engaged(bonnie)",
+        "label": "Unknown",
+        "original_label": "Uncertain"
+    },
+    {
+        "premises": [
+            "Symphony No. 9 is a music piece.",
+            "Composers write music pieces.",
+            "Beethoven wrote Symphony No. 9.",
+            "Vienna Music Society premiered Symphony No. 9.",
+            "Vienna Music Society is an orchestra.",
+            "Beethoven leads the Vienna Music Society.",
+            "Orchestras are led by conductors."
+        ],
+        "premises-FOL": [
+            "MusicPiece(symphony9)",
+            "∀x ∀y ((MusicPiece(x) ∧ Writtenby(x, y)) → Composer(y))",
+            "Writtenby(symphony9, beethoven)",
+            "Premiered(viennamusicsociety, symphony9)",
+            "Orchestra(viennamusicsociety)",
+            "Lead(beethoven, viennamusicsociety)",
+            "∀x ∀y ((Orchestra(x) ∧ Lead(y, x)) → Conductor(y))"
+        ],
+        "conclusion": "Beethoven is a composer.",
+        "conclusion-FOL": "Composer(beethoven)",
+        "label": "True",
+        "original_label": "True"
+    },
+    {
+        "premises": [
+            "If people work in student jobs on campus, then they need to earn money to help pay for their college tuition.",
+            "If people order takeout frequently in college, then they work in student jobs on campus.",
+            "People either order takeout frequently in college or enjoy the dining hall meals and recipes.",
+            "If people enjoy the dining hall meals and recipes, then they are not picky eaters.",
+            "If people enjoy the dining hall meals and recipes, then they spend a lot of their time eating and catching up with friends in the campus dining halls.",
+            "If Mary works in student jobs on campus and needs to earn money to help pay for her college tuition, then Mary is neither picky nor needs to earn money to help pay for her college tuition."
+        ],
+        "premises-FOL": [
+            "∀x (StudentJobs(x) → Tuition(x))",
+            "∀x (Takeout(x) → StudentJobs(x))",
+            "∀x (Takeout(x) ∨ DiningHall(x))",
+            "∀x (DiningHall(x) → NotPicky(x))",
+            "∀x (DiningHall(x) → Eating(x))",
+            "StudentJobs(mary) ∧ Tuition(mary) → ¬(NotPicky(mary) ∨ Tuition(mary))"
+        ],
+        "conclusion": "Mary is not a picky eater and spends a lot of her time eating and catching up with friends in the campus dining halls.",
+        "conclusion-FOL": "NotPicky(mary) ∧ Eating(mary)",
+        "label": "True",
+        "original_label": "True"
+    }
+]
