@@ -1,0 +1,4 @@
+model,problem_id,expected,c3_prediction,predicted,c3_executable,improved,degraded
+qwen2.5:7b,2,Unknown,INCONSISTENT,Unknown,True,True,False
+qwen2.5:7b,13,False,False,Unknown,True,False,True
+qwen2.5:7b,30,True,True,Unknown,True,False,True

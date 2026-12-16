@@ -1,0 +1,977 @@
+﻿model,problem_id,c3_correct,c5_correct,notes,original_text,gold_fol,c3_fol,c5_fol
+qwen2.5:7b,1,,,,"1. All growth companies’ stocks are volatile.
+2. If the stock price is volatile, then it is not suitable for a retirement fund.
+3. Some companies’ stocks are growth companies’ stocks.
+4. All mature companies’ stocks are suitable for a retirement fund.
+5. KO is a mature company’s stock.
+C: KO is a company stock.","1. ∀x (GrowthCompanies’Stocks(x) → PriceVolatile(x))
+2.  ∀x (PriceVolatile(x) → ¬SuitableForRetirementRund(x)) 
+3.  ∃x (Companies’Stocks(x) ∧ GrowthCompanies’Stocks(x))
+4.  ∀x (MatureCompanies’Stocks(x) → SuitableForRetirementRund(x))
+5.  MatureCompanies’Stocks(kO)
+C: Companies’Stocks(kO)","1. all x (growth_company(x) -> volatile(x))
+2. all x (volatile(x) -> -suitable_for_retirement(x))
+3. exists x (growth_company(x) & company_stock(x))
+4. all x (mature_company(x) -> suitable_for_retirement(x))
+5. mature_company(ko)
+C: company_stock(ko)","1. all x (growth_company(x) -> volatile(x))
+2. all x (volatile(x) -> -suitable_for_retirement(x))
+3. exists x (growth_company(x) & company_stock(x))
+4. all x (mature_company(x) -> suitable_for_retirement(x))
+5. company_stock(ko)
+C: mature_company(ko)"
+qwen2.5:7b,2,,,,"1. All people who have a wedding are people who have at least one child.
+2. All people who travel to Paris for their honeymoon are people who have a wedding.
+3. All weddings that occur in July belong to people who travel to Paris for their honeymoon.
+4. Some weddings in July are well-attended.
+5. If John has at least one child, then John does not travel to Paris for his honeymoon and does not have a wedding.
+6. If John has a wedding that is well-attended, then John has a wedding in July or, if not, then John travels to Paris for their honeymoon. 
+C: John has at least one child.","1. ∀x (Wedding(x) → Child(x))
+2. ∀x (Paris(x) → Wedding(x))
+3. ∀x (July(x) → Paris(x))
+4. ∃x (July(x) ∧ WellAttended(x))
+5. Child(john) → ¬(Paris(john) ∧ Wedding(john))
+6. WellAttended(john) → July(john) ⊕ Paris(john)
+C: Child(john)","1. all x (wedding(x) -> person_with_child(x))
+2. all x (honeymoon_to_paris(x) -> wedding(x))
+3. all x (july_wedding(x) -> honeymoon_to_paris(x))
+4. exists x (july_wedding(x) & well_attended(x))
+5. all x (person_with_child(x) -> -honeymoon_to_paris(x) & -wedding(x))
+6. all x (well_attended(x) -> (july_wedding(x) | -wedding(x) & honeymoon_to_paris(x)))
+C: person_with_child(john)","1. all x (wedding(x) -> person_with_child(organizer_of_x))
+2. all x (honeymoon_to_paris(x) -> wedding(organizer_of_x))
+3. all x (july_wedding(x) -> honeymoon_to_paris(organizer_of_x))
+4. exists x (july_wedding(x) & well_attended(x))
+5. all x (person_with_child(x) -> -honeymoon_to_paris(john) & -wedding(john))
+6. all x (well_attended(x) -> (july_wedding(x) | -wedding(x) & honeymoon_to_paris(organizer_of_x)))
+C: person_with_child(john)"
+qwen2.5:7b,3,,,,"1. A person is either a Grand Slam champion or an Oscar-nominated actor.
+2. All people who are Grand Slam champions are professional tennis players.
+3. All Oscar-nominated actors are celebrities.
+4. All professional tennis players are athletes.
+5. If a person is a celebrity then they are well paid.
+6. If a person is an athlete then they are famous.
+7. All well-paid people live in tax havens.
+8. If Djokovic is famous and is an athlete, then Djokovic lives in well paid.
+C: Djokovic lives in a tax haven.","1. ∀x (GrandSlamChampion(x) ⊕ OscarNominatedActor(x))
+2. ∀x (GrandSlamChampion(x) → ProfessionalTennisPlayer(x))
+3. ∀x (OscarNominatedActor(x) → Celebrity(x))
+4. ∀x (ProfessionalTennisPlayer(x) → Athlete(x))
+5. ∀x (Celebrity(x) → WellPaid(x))
+6. ∀x (Athlete(x) → Famous(x))
+7. ∀x (WellPaid(x) → LivesInTaxHaven(x))
+8. Famous(djokovic) ∧ Athlete(djokovic) → LivesInTaxHaven(djokovic)
+C: LivesInTaxHaven(djokovic)","1. all x (person(x) -> (grand_slam_champion(x) | oscar_nominated_actor(x)))
+2. all x (grand_slam_champion(x) -> professional_tennis_player(x))
+3. all x (oscar_nominated_actor(x) -> celebrity(x))
+4. all x (professional_tennis_player(x) -> athlete(x))
+5. all x (celebrity(x) -> well_paid(x))
+6. all x (athlete(x) -> famous(x))
+7. all x (well_paid(x) -> lives_in_tax_haven(x))
+8. all x (famous(x) & athlete(x) -> lives_in_well_paid(x))
+C: lives_in_tax_haven(djokovic)","1. all x (person(x) -> (grand_slam_champion(x) | oscar_nominated_actor(x)))
+2. all x (grand_slam_champion(x) -> professional_tennis_player(x))
+3. all x (oscar_nominated_actor(x) -> celebrity(x))
+4. all x (professional_tennis_player(x) -> athlete(x))
+5. all x (celebrity(x) -> well_paid(x))
+6. all x (athlete(x) -> famous(x))
+7. all x (well_paid(x) -> lives_in_tax_haven(x))
+C: lives_in_tax_haven(djokovic)"
+qwen2.5:7b,4,,,,"1. If people are twins or triplets, then they spend a lot of time hanging out with and playing with their siblings.
+2. If people have siblings who are the same age, then they are twins or triplets.
+3. If people complain often about annoying siblings, then they have siblings who are the same age.
+4. If people do not live at home regularly, then they do not develop strong bonds with their family members.
+5. If people spend a lot of time hanging out with and playing with their siblings, then they often did not live at home regularly.
+6. Luke is either both a twin or triplet and develops strong bonds with his family members, or he neither is a twin or triplet nor develops strong bonds with his family members.   
+C: Luke spends a lot of time hanging out and playing with his siblings.","1. ∀x (TwinTriplet(x) → Playing(x))
+2. ∀x (SameAge(x) → TwinTriplet(x))
+3. ∀x (Complain(x) → SameAge(x))
+4. ∀x (NotHome(x) → ¬StrongBonds(x))
+5. ∀x (Playing(x) → NotHome(x))
+6. (TwinTriplet(luke) ∧ StrongBonds(luke)) ⊕ (¬TwinTriplet(luke) ∧ ¬StrongBonds(luke))
+C: Playing(luke)","1. all x (twin(x) | triplet(x) -> spend_time(x, siblings(x)))
+2. all x (same_age_siblings(x) -> twin(x) | triplet(x))
+3. all x (complain(x) -> same_age_siblings(x))
+4. all x (not_live_at_home(x) -> not_develop_bonds(x))
+5. all x (spend_time(x, siblings(x)) -> not_live_at_home(x))
+6. all x (twin(x) & develop_bonds(x) | not_twin(x) & not_develop_bonds(x))
+C: spend_time(luke, siblings(luke))","1. all x (twin(x) | triplet(x) -> spend_time(x, siblings(x)))
+2. all x (same_age_siblings(x) -> twin(x) | triplet(x))
+3. all x (complain(x) -> same_age_siblings(x))
+4. all x (not_live_at_home(x) -> not_develop_bonds(x))
+5. all x (spend_time(x, siblings(x)) -> not_live_at_home(x))
+6. twin(luke) | not_twin(luke) & not_develop_bonds(luke)
+C: spend_time(luke, siblings(luke))"
+qwen2.5:7b,6,,,,"1. Symphony No. 9 is a music piece.
+2. Composers write music pieces.
+3. Beethoven wrote Symphony No. 9.
+4. Vienna Music Society premiered Symphony No. 9.
+5. Vienna Music Society is an orchestra.
+6. Beethoven leads the Vienna Music Society.
+7. Orchestras are led by conductors.
+C: Some orchestras premiered music pieces.","1. MusicPiece(symphony9)
+2. ∀x ∀y ((MusicPiece(x) ∧ Writtenby(x, y)) → Composer(y))
+3. Writtenby(symphony9, beethoven)
+4. Premiered(viennamusicsociety, symphony9)
+5. Orchestra(viennamusicsociety)
+6. Lead(beethoven, viennamusicsociety)
+7. ∀x ∀y ((Orchestra(x) ∧ Lead(y, x)) → Conductor(y))
+C: ∃x ∃y (Orchestra(x) ∧ MusicPiece(y) ∧ Premiered(x, y))","1. all x (music_piece(x) -> written_by(x, composers))
+2. all x (written_by(x, composers) -> music_piece(x))
+3. written_by(symphony_no_9, beethoven)
+4. premiered_by(symphony_no_9, vienna_music_society)
+5. orchestra(vienna_music_society)
+6. leads(beethoven, vienna_music_society)
+7. all x (orchestra(x) -> led_by(x, conductor))
+C: exists x (orchestra(x) & premiered_by(x, symphony_no_9))","1. all x (music_piece(x) -> written_by(x, composers))
+2. all x (written_by(x, beethoven) -> music_piece(x))
+3. written_by(symphony_no_9, beethoven)
+4. premiered_by(symphony_no_9, vienna_music_society)
+5. orchestra(vienna_music_society)
+6. leads(beethoven, vienna_music_society)
+7. all x (orchestra(x) -> led_by(x, conductor))
+C: exists x (orchestra(x) & exists y (music_piece(y) & premiered_by(x, y)))"
+qwen2.5:7b,7,,same as C3,,"1. New Vessel Press is a publishing house which specializes in translating foreign literature into English.
+2. All of New Vessel Press's published books are in English.
+3. Neapolitan Chronicles is a book published by New Vessel Press.
+4. Neapolitan Chronicles was translated from Italian.
+5. Palace of Flies is a book published by New Vessel Press.
+C: Palace of Flies was translated from Italian.","1. PublishingHouse(newvesselpress) ∧ SpecializesIn(newvessel, translatingforeignliteratureintoenglish)
+2. ∀x (Book(x) ∧ PublishedBy(x, newvesselpress) → In(x, english))
+3. Book(neapolitanchronicles) ∧ PublishedBy(neapolitanchronicles, newvesselpress)
+4. TranslatedFrom(neapolitanchronicles, italian)
+5. Book(palaceofflies) ∧ PublishedBy(palaceofflies, newvesselpress)
+C: TranslatedFrom(palaceofflies, italian)","1. publisher(new_vessel_press) -> (forall x (book(x) -> (published_by(x, new_vessel_press) -> language(x) = english)))
+2. publisher(new_vessel_press)
+3. book(neapolitan_chronicles)
+4. published_by(neapolitan_chronicles, new_vessel_press)
+5. translated_from(neapolitan_chronicles, italian)
+6. book(palace_of_flies)
+7. published_by(palace_of_flies, new_vessel_press)
+C: translated_from(palace_of_flies, italian)",
+qwen2.5:7b,8,,same as C3,,"1. Machine Learning algorithms can be categorized as supervised learning, unsupervised learning, and reinforcement learning.
+2. Unsupervised learning doesn't require labelled data.
+3. The state-of-the-art text summarization model is trained with machine learning algorithms.
+4. Reinforcement learning is not used to train the state-of-the-art text summarization model.
+5. The Machine Learning algorithm for training text summarization model requires labelled data.
+C: Unsupervised learning is used to train the state-of-the-art text summarization model.","1. MLAlgorithm(supervisedLearning) ∨ MLAlgorithm(unsupervisedLearning) ∨ MLAlgorithm(reinforcementLearning)
+2. ¬RequireLabelledData(unsupervisedLearning)
+3. TrainTextSumModel(supervisedLearning) ∨ TrainTextSumModel(unsupervisedLearning) ∨ TrainTextSumModel(reinforcementLearning)
+4. ¬TrainTextSumModel(reinforcementLearning)
+5. ∀x ((MLAlgorithm(x) ∧ TrainTextSumModel(x)) → RequireLabelledData(x))
+C: TrainTextSumModel(unsupervisedLearning)","1. all x (machine_learning_algorithm(x) -> (supervised_learning(x) | unsupervised_learning(x) | reinforcement_learning(x)))
+2. all x (unsupervised_learning(x) -> -labelled_data_required(x))
+3. state_of_the_art_text_summarization_model_trained_with_machine_learning_algorithm
+4. reinforcement_learning(-state_of_the_art_text_summarization_model_trained_with_reinforcement_learning)
+5. all x (state_of_the_art_text_summarization_model_trained_with_machine_learning_algorithm(x) -> labelled_data_required(x))
+C: unsupervised_learning(state_of_the_art_text_summarization_model_trained_with_unsupervised_learning)",
+qwen2.5:7b,10,,same as C3,,"1. Monkeypox is an infectious disease caused by the monkeypox virus.
+2. Monkeypox virus can occur in certain animals, including humans.
+3. Humans are mammals.
+4. Mammals are animals.
+5. Symptons of Monkeypox include fever, headache, muscle pains, feeling tired, and so on.
+6. People feel tired when they get a glu.
+C: There is an animal.","1. ∃x (OccurMonkeypoxVirus(x) ∧ GetMonkeypox(x))
+2. ∃x (Animal(x) ∧ OccurMonkeypoxVirus(x))
+3. ∀x (Human(x) → Mammal(x))
+4. ∀x (Mammal(x) → Animal(x))
+5. ∃x (GetMonkeypox(x) ∧ (Fever(x) ∨ Headache(x) ∨ MusclePain(x) ∨ Tired(x)))
+6. ∀x (Human(x) ∧ Flu(x) → Tired(x))
+C: ∃x (Animal(x))","1. all x (monkeypox_disease(x) -> infectious_disease(x))
+2. all x (monkeypox_virus(x) -> monkeypox_disease(x))
+3. all x (monkeypox_virus(x) -> animal(x))
+4. all x (mammal(x) -> animal(x))
+5. all x (human(x) -> mammal(x))
+6. all x (monkeypox_virus(x) -> exists y (animal(y) & infected(y, x)))
+7. all x (fever(x) | headache(x) | muscle_pain(x) | tired(x) | so_on(x))
+C: exists x (animal(x))",
+qwen2.5:7b,11,,same as C3,,"1. All cats are mammals.
+2. Some pets are not mammals.
+C: No pets are cats.","1. ∀x (Cat(x) → Mammal(x))
+2. ∃x (Pet(x) ∧ ¬Mammal(x))
+C: ∀x (Pet(x) → ¬Cat(x))","1. all x (cat(x) -> mammal(x))
+2. exists x (pet(x) & -mammal(x))
+C: -exists x (pet(x) & cat(x))",
+qwen2.5:7b,12,,same as C3,,"1. No digital media are analog.
+2. Every printed text is analog.
+3. All streaming services are digital.
+4. If an object is a hardcover book then it is printed text.
+5. If 1984 is a streaming service, then 1984 is a hardcover book.
+C: 1984 is a streaming service.","1. ∀x (Digital(x) → ¬Analog(x))
+2. ∀x (PrintedText(x) → Analog(x))
+3. ∀x (StreamingService(x) → Digital(x))
+4. ∀x (HardcoverBook(x) → PrintedText(x))
+5. StreamingService(y1984) → HardcoverBook(y1984)
+C: StreamingService(y1984)","1. all x (digital(x) -> -analog(x))
+2. all x (printed_text(x) -> analog(x))
+3. all x (streaming_service(x) -> digital(x))
+4. all x (hardcover_book(x) -> printed_text(x))
+5. streaming_service(1984) -> hardcover_book(1984)
+C: streaming_service(1984)",
+qwen2.5:7b,13,,,,"1. All mammals are animals.
+2. All monkeys are mammals. 
+3. An animal is either a monkey or a bird.
+4. All birds fly.
+5. All animals breathe.
+6. If something can fly, then it has wings.
+7. If Rock is neither a fly nor a bird, then Rock neither flies nor breathes.
+C: Rock does not have wings.","1. ∀x  (Mammal (x)→  Animal (x))
+2. ∀x  (Monkey (x)→  Mammal (x))
+3. ∀x ( Monkey (x) ∨  Bird (x))
+4. ∀x  (Bird (x)→  Fly (x))
+5. ∀x  (Animal (x)→  Breathe (x))
+6. ∀x  (Fly (x)→  HaveWings (x))
+7. ¬ Fly (rock) ∧ ¬ Bird (rock) → ¬ Fly (rock) ∧ ¬ Breathe (rock) 
+C: ¬ HaveWings(rock)","1. all x (mammal(x) -> animal(x))
+2. all x (monkey(x) -> mammal(x))
+3. all x (animal(x) | monkey(x) | bird(x))
+4. all x (bird(x) -> fly(x))
+5. all x (animal(x) -> breathe(x))
+6. all x (fly(x) -> has_wings(x))
+7. all x (-fly(x) & -bird(x) -> -fly(x) & -breathe(x))
+C: -has_wings(rock)","1. all x (mammal(x) -> animal(x))
+2. all x (monkey(x) -> mammal(x))
+3. all x (animal(x) -> monkey(x) | bird(x))
+4. all x (bird(x) -> fly(x))
+5. all x (animal(x) -> breathe(x))
+6. all x (fly(x) -> has_wings(x))
+7. all x (-fly(x) & -bird(x) -> -fly(x) & -breathe(x))
+C: -has_wings(rock)"
+qwen2.5:7b,15,,,,"1. Ailton Silva, born in 1995, is commonly known as Ailton.
+2. Ailton is a football player who was loaned out to Braga.
+3. Ailton Silva is a Brazillian footballer who plays for Nautico.
+4. Nautico is a football club along with Braga.
+5. Fluminense is a football club.
+C: Ailton was not loaned out to a football club.","1. BornIn(ailtonsilva, y1995) ∧ CommonlyKnownAs(ailtonsilva, ailton)
+2. FootballPlayer(ailton) ∧ LoanedTo(ailton, braga)
+3. Brazilian(ailtonsilva) ∧ Footballplayer(ailtonsilva) ∧ PlaysFor(ailtonsilva, nautico)
+4. FootballClub(nautico) ∧ FootballClub(braga)
+5. FootballClub(fluminense)
+C: ∀x (FootballClub(x) → ¬LoanedTo(ailton, x))","1. all x (person(x) & born_in_1995(x) & known_as_ilton(x) -> x = ailton_silva)
+2. all x (person(x) & known_as_ilton(x) -> football_player(x))
+3. all x (person(x) & known_as_ilton(x) -> loaned_out_to_braga(x))
+4. all x (person(x) & known_as_ilton(x) -> brazilian(x))
+5. all x (person(x) & known_as_ilton(x) -> plays_for_nautico(x))
+6. all x (club(x) & (x = nautico | x = braga) -> football_club(x))
+7. all x (club(x) & (x = fluminense) -> football_club(x))
+C: all x (person(x) & known_as_ilton(x) -> -loaned_out_to_club(x))","1. all x (person(x) & born_in_1995(x) & known_as_ilton(x) -> x = ailton_silva)
+2. all x (person(x) & known_as_ilton(x) -> football_player(x))
+3. all x (person(x) & known_as_ilton(x) -> loaned_out_to_braga(x))
+4. all x (person(x) & known_as_ilton(x) -> brazilian(x))
+5. all x (person(x) & known_as_ilton(x) -> plays_for_nautico(x))
+6. all x (club(x) & (x = nautico | x = braga) -> football_club(x))
+7. all x (club(x) & (x = fluminense) -> football_club(x))
+C: all x (person(x) & known_as_ilton(x) & loaned_out_to_club(x) -> x = ailton_silva)"
+qwen2.5:7b,16,,same as C3,,"1. If George likes music, he wants to compose.
+2. If George has access to a program, he can compose.
+3. If George can compose and wants to compose, he will compose.
+C: If George will not compose, George can not compose.","1. LikesMusic(george) → WantsToCompose(george)
+2. AccesstoProgram(george) → CanCompose(george)
+3. (WantsToCompose(george) ∧ CanCompose(george)) → WillCompose(george)
+C: ¬WantsToCompose(george) → ¬WillCompose(george)","1. all x (likes(x, music) -> wants(x, compose))
+2. all x (has_access(x, program) -> can_compose(x))
+3. all x (can_compose(x) & wants(x, compose) -> will_compose(x))
+C: all x (-will_compose(x) -> -can_compose(x))",
+qwen2.5:7b,17,,,,"1. If a man is taller than another man, the taller one can block the other's shooting.
+2. Michael is a man who is taller than everyone else in his class.
+3. If person x is taller than person y, and person y is taller than person z, than x is taller than z
+4. Peter is a man who is taller than Michael.
+5. Michael can block any shooting from a person as long as the person does not jump when shooting.
+6. Michael cannot block Windy's shooting.
+7. Every shooter who can jump when shooting is a great shooter.
+C: Peter is shorter than a man in Michael's class.","1. ∀x ∀y (IsMan(x) ∧ IsMan(y) ∧ Taller(x, y) → CanBlock(x, y))
+2. ∀x (IsMan(x) ∧ SameClass(x, michael) ∧ ¬Be(x, michael) → Taller(michael, x))
+3. ∀x ∀y ∀z ((Taller(x, y) ∧ Taller(y, z)) → Taller(x, z))
+4. IsMan(peter) ∧ Taller(peter, michael)
+5. ∀x (¬JumpWhenShooting(x) → CanBlock(michael, x))
+6. ¬CanBlock(michael, windy)
+7. ∀x (JumpWhenShooting(x) → GreatShooter(x))
+C: ∃x (IsMan(x) ∧ SameClass(x, michael) ∧ ¬Be(x, michael) ∧ ¬Taller(peter, x))","1. all x all y (man(x) & taller(x,y) -> can_block(x,y))
+2. man(michael) & all x (taller(x,michael) -> man(x))
+3. all x all y all z (taller(x,y) & taller(y,z) -> taller(x,z))
+4. man(peter) & taller(peter,michael)
+5. man(x) & taller(x,michael) -> can_block(michael,x)
+6. can_block(michael,windy) & can_block(michael,y) -> windy = y
+7. all x (can_jump(x) -> great_shooter(x))
+C: taller(peter,x) & man(x) & in_class(x,michael) -> shorter(peter,x)","1. all x all y (man(x) & man(y) & taller(x,y) -> can_block(x,y))
+2. man(michael) & all x (man(x) & taller(x,michael) -> man(x))
+3. all x all y all z (taller(x,y) & taller(y,z) -> taller(x,z))
+4. man(peter) & taller(peter,michael)
+5. man(x) & taller(x,michael) -> can_block(michael,x)
+6. can_block(michael,windy) & can_block(michael,y) -> windy = y
+7. all x (can_jump(x) -> great_shooter(x))
+C: taller(peter,x) & man(x) & in_class(x,michael) -> shorter(peter,x)"
+qwen2.5:7b,18,,,,"1. There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild
+2. turkey, Rio Grande wild turkey, and Ocellated wild turkey.
+3. Tom is not an Eastern wild turkey.
+4. Tom is not an Osceola wild turkey.
+5. Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.
+6. Tom is a wild turkey.
+C: Tom is an Ocellated wild turkey.","1. ∀x (WildTurkey(x) → (Eastern(x) ∨ Osceola(x) ∨ Goulds(x) ∨ Merriams(x) ∨ Riogrande(x) ∨ Ocellated(x)))
+2. ¬(WildTurkey(tom) ∧ Eastern(tom))
+3. ¬(WildTurkey(tom) ∧ Osceola(tom))
+4. WildTurkey(tom) → ¬(Goulds(tom) ∨ Merriams(tom) ∨ Riogrande(tom))
+5. WildTurkey(tom)
+C: Ocellated(tom)","1. exists x (wild_turkey(x) & (eastern_wild_turkey(x) | osceola_wild_turkey(x) | goulds_wild_turkey(x) | meriams_wild_turkey(x) | rio_grande_wild_turkey(x) | ocellated_wild_turkey(x)))
+2. wild_turkey(tom)
+3. -wild_turkey(tom) | -eastern_wild_turkey(tom)
+4. -wild_turkey(tom) | -osceola_wild_turkey(tom)
+5. -wild_turkey(tom) | -goulds_wild_turkey(tom)
+6. -wild_turkey(tom) | -meriams_wild_turkey(tom)
+7. -wild_turkey(tom) | -rio_grande_wild_turkey(tom)
+8. wild_turkey(tom) & (eastern_wild_turkey(tom) | osceola_wild_turkey(tom) | goulds_wild_turkey(tom) | meriams_wild_turkey(tom) | rio_grande_wild_turkey(tom) | ocellated_wild_turkey(tom))
+C: ocellated_wild_turkey(tom)","1. exists x (wild_turkey(x) & (eastern_wild_turkey(x) | osceola_wild_turkey(x) | goulds_wild_turkey(x) | meriams_wild_turkey(x) | rio_grande_wild_turkey(x) | ocellated_wild_turkey(x)))
+2. wild_turkey(tom)
+3. -(eastern_wild_turkey(tom))
+4. -(osceola_wild_turkey(tom))
+5. -(goulds_wild_turkey(tom))
+6. -(meriams_wild_turkey(tom))
+7. -(rio_grande_wild_turkey(tom))
+8. wild_turkey(tom) & (eastern_wild_turkey(tom) | osceola_wild_turkey(tom) | goulds_wild_turkey(tom) | meriams_wild_turkey(tom) | rio_grande_wild_turkey(tom) | ocellated_wild_turkey(tom))
+C: ocellated_wild_turkey(tom)"
+qwen2.5:7b,19,,same as C3,,"1. Breeding back is a form of artificial selection by the deliberate selective breeding of domestic animals.
+2. Heck cattle were bred-back in the 1920s to resemble the aurochs.
+3. [BG] Heck cattle are animals.
+4. [BG] Aurochs are animals.
+5. Some animals to be bred-back resemble animals that are extinct.
+C: Some Heck cattle are artificially selected.","1. ∀x ∀y (BreedingBack(x, y) → ArtificiallySelect(x))
+2. ∃x ∃y (HeckCattle(x) ∧ Aurochs(y) ∧ BreedingBack(x, y))
+3. ∀x (HeckCattle(x) → Animal(x))
+4. ∀x (Aurochs(x) → Animal(x))
+5. ∃x ∃y (Animal(x) ∧ Animal(y) ∧ BreedingBack(x, y) ∧ Extinct(y))
+C: ∃x (HeckCattle(x) ∧ ArtificiallySelect(x))","1. all x (breeding_back(x) -> artificial_selection(x))
+2. all x (breed(x, aurochs) -> heck_cattle(x))
+3. all x (heck_cattle(x) -> animal(x))
+4. all x (aurochs(x) -> animal(x))
+5. some x (animal(x) & breed(x, extinct_animal) & breed_back(x))
+C: some x (heck_cattle(x) & artificial_selection(x))",
+qwen2.5:7b,23,,same as C3,,"1. All Romance languages are Indo-European languages.
+2. The Romance languages are a language family.
+3. All languages within a language family are related to each other.
+4. French and Spanish are both Romance languages.
+5. German is related to Spanish.
+6. Basque is not related to any other language.
+C: German is a Romance language.","1. ∀x (RomanceLanguage(x) → IndoEuropeanLanguage(x))
+2. ∀x (RomanceLanguage(x) → MemberOf(x, romancefamily))
+3. ∀x ∀y ∀z ((MemberOf(x, z) ∧ MemberOf(y, z)) → (Related(x, y) ∧ Related(y, x)))
+4. RomanceLanguage(french) ∧ RomanceLanguage(spanish)
+5. Related(german, spanish)
+6. ∀x (¬Related(basque, x))
+C: RomanceLanguage(german)","1. all x (romance_language(x) -> indo_european_language(x))
+2. all x (romance_language(x) -> language_family_roman(x))
+3. all x (language_family(y) -> all z (language_family(y) -> related(x, z)))
+4. romance_language(french)
+5. romance_language(spanish)
+6. related(german, spanish)
+7. all x (basque -> -related(x, y))
+C: romance_language(german)",
+qwen2.5:7b,24,,same as C3,,"1. All Romance languages are Indo-European languages.
+2. The Romance languages are a language family.
+3. All languages within a language family are related to each other.
+4. French and Spanish are both Romance languages.
+5. German is related to Spanish.
+6. Basque is not related to any other language.
+C: Basque is a Romance language.","1. ∀x (RomanceLanguage(x) → IndoEuropeanLanguage(x))
+2. ∀x (RomanceLanguage(x) → MemberOf(x, romancefamily))
+3. ∀x ∀y ∀z ((MemberOf(x, z) ∧ MemberOf(y, z)) → (Related(x, y) ∧ Related(y, x)))
+4. RomanceLanguage(french) ∧ RomanceLanguage(spanish)
+5. Related(german, spanish)
+6. ∀x (¬Related(basque, x))
+C: RomanceLanguage(basque)","1. all x (romance_language(x) -> indo_european_language(x))
+2. all x (romance_language(x) -> language_family_roman(x))
+3. all x (language_family(y) -> all z (language_family(y) -> related(x, z)))
+4. romance_language(french)
+5. romance_language(spanish)
+6. related(spanish, german)
+7. all x (basque -> all y (related(x, y) -> -(related(basque, y))))
+C: basque -> romance_language(basque)",
+qwen2.5:7b,25,,,,"1. Natural language processing tasks can be categorized as either language generation task or language understanding task.
+2. If the output of a natural language processing task is a text sequence, then it is a language generation task.
+3. Machine translation is a natural language processing task.
+4. The output of machine translation is a text sequence.
+C: Machine translation is a language generation task.","1. ∀x (NLP(x) → NLG(x) ⊕ NLU(x))
+2. ∀x (NLP(x) ∧ OutputSequence(x) → NLG(x))
+3. NLP(machineTranslation)
+4. OutputSequence(machineTranslation)
+C: NLG(machineTranslation)","1. all x (natural_language_processing_task(x) -> (language_generation_task(x) | language_understanding_task(x)))
+2. all x ((natural_language_processing_task(x) & text_sequence_output(x)) -> language_generation_task(x))
+3. natural_language_processing_task(machine_translation)
+4. text_sequence_output(machine_translation)
+C: language_generation_task(machine_translation)","1. all x (natural_language_processing_task(x) -> (language_generation_task(x) | language_understanding_task(x)))
+2. all x (natural_language_processing_task(x) & text_sequence_output(x) -> language_generation_task(x))
+3. natural_language_processing_task(machine_translation)
+4. text_sequence_output(machine_translation)
+C: language_generation_task(machine_translation)"
+qwen2.5:7b,26,,same as C3,,"1. If the restaurant is listed in Yelp’s recommendations, then the restaurant does not receive many negative reviews.
+2. All restaurants with a rating greater than 9 are listed in Yelp’s recommendations.
+3. Some restaurants that do not provide take-out service receive many negative reviews.
+4. All restaurants that are popular among local residents have ratings greater than 9.
+5. Subway has a rating greater than 9 or is popular among local residents.
+C: Subway provides take-out service and does not receive many negative reviews.","1. ∀x (YelpRecommendation(x) → ¬NegativeReview(x))
+2. ∀x (RatingGreaterThan9(x) → YelpRecommendation(x))
+3. ∃x (NoTakeOutService(x) ∧ NegativeReview(x))
+4. ∀x (PopularAmongLocalResidents(x) → RatingGreaterThan9(x))
+5. RatingGreaterThan9(subway) ⊕ PopularAmongLocalResidents(subway)
+C: ¬(NoTakeOutService(subway) ∧ NegativeReview(subway))","1. all x (yelp_recommendation(x) -> -negative_reviews(x))
+2. all x (rating_above_9(x) -> yelp_recommendation(x))
+3. exists x (-(take_out_service(x)) & negative_reviews(x))
+4. all x (local_popularity(x) -> rating_above_9(x))
+5. rating_above_9(subway) | local_popularity(subway)
+C: take_out_service(subway) & -negative_reviews(subway)",
+qwen2.5:7b,27,,same as C3,,"1. There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild
+2. turkey, Rio Grande wild turkey, and Ocellated wild turkey.
+3. Tom is not an Eastern wild turkey.
+4. Tom is not an Osceola wild turkey.
+5. Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.
+6. Tom is a wild turkey.
+C: Tom is an Eastern wild turkey.","1. ∀x (WildTurkey(x) → (Eastern(x) ∨ Osceola(x) ∨ Goulds(x) ∨ Merriams(x) ∨ Riogrande(x) ∨ Ocellated(x)))
+2. ¬(WildTurkey(tom) ∧ Eastern(tom))
+3. ¬(WildTurkey(tom) ∧ Osceola(tom))
+4. WildTurkey(tom) → ¬(Goulds(tom) ∨ Merriams(tom) ∨ Riogrande(tom))
+5. WildTurkey(tom)
+C: Eastern(tom)","1. exists x (wild_turkey(x) & (eastern_wild_turkey(x) | osceola_wild_turkey(x) | goulds_wild_turkey(x) | meriams_wild_turkey(x) | rio_grande_wild_turkey(x) | ocellated_wild_turkey(x)))
+2. wild_turkey(tom)
+3. -wild_turkey(tom) | -eastern_wild_turkey(tom)
+4. -wild_turkey(tom) | -osceola_wild_turkey(tom)
+5. -wild_turkey(tom) | -goulds_wild_turkey(tom)
+6. -wild_turkey(tom) | -meriams_wild_turkey(tom)
+7. -wild_turkey(tom) | -rio_grande_wild_turkey(tom)
+C: eastern_wild_turkey(tom)",
+qwen2.5:7b,28,,same as C3,,"1. If people perform in school talent shows often, then they attend and are very engaged with school events.
+2. People either perform in school talent shows often or are inactive and disinterested members of their community.
+3. If people chaperone high school dances, then they are not students who attend the school.
+4. All people who are inactive and disinterested members of their community chaperone high school dances.
+5. All young children and teenagers who wish to further their academic careers and educational opportunities are students who attend the school.
+6. Bonnie either both attends and is very engaged with school events and is a student who attends the school, or she neither attends and is very engaged with school events nor is a student who attends the school. 
+C: Bonnie performs in school talent shows often.","1. ∀x (TalentShows(x) → Engaged(x))
+2. ∀x (TalentShows(x) ∨ Inactive(x))
+3. ∀x (Chaperone(x) → ¬Students(x))
+4. ∀x (Inactive(x) → Chaperone(x))
+5. ∀x (AcademicCareer(x) → Students(x))
+6. (Engaged(bonnie) ∧ Students(bonnie)) ⊕ (¬Engaged(bonnie) ∧ ¬Students(bonnie))
+C: Engaged(bonnie)","1. all x (often_perform(x) -> (attend(x) & engaged(x)))
+2. all x (often_perform(x) | inactive(x))
+3. all x (chaperone(x) -> -student(x))
+4. all x (inactive(x) -> chaperone(x))
+5. all x (student(x) -> -inactive(x))
+6. all x (young_child(x) & teenager(x) & wish(x) -> student(x))
+7. all x (attend(x) & engaged(x) & student(x) -> often_perform(x)) | all x (-attend(x) & -engaged(x) & -student(x) -> -often_perform(x))
+C: often_perform(bonnie)",
+qwen2.5:7b,29,,,,"1. Symphony No. 9 is a music piece.
+2. Composers write music pieces.
+3. Beethoven wrote Symphony No. 9.
+4. Vienna Music Society premiered Symphony No. 9.
+5. Vienna Music Society is an orchestra.
+6. Beethoven leads the Vienna Music Society.
+7. Orchestras are led by conductors.
+C: Beethoven is a composer.","1. MusicPiece(symphony9)
+2. ∀x ∀y ((MusicPiece(x) ∧ Writtenby(x, y)) → Composer(y))
+3. Writtenby(symphony9, beethoven)
+4. Premiered(viennamusicsociety, symphony9)
+5. Orchestra(viennamusicsociety)
+6. Lead(beethoven, viennamusicsociety)
+7. ∀x ∀y ((Orchestra(x) ∧ Lead(y, x)) → Conductor(y))
+C: Composer(beethoven)","1. all x (music_piece(x) -> written_by(x, composers))
+2. all x (music_piece(x) -> written_by(x, beethoven))
+3. all x (premiered_by(x, symphony_no_9) -> music_piece(symphony_no_9))
+4. all x (orchestra(x) -> led_by(x, conductors))
+5. orchestra(vienna_music_society)
+6. premiered_by(vienna_music_society, symphony_no_9)
+7. led_by(vienna_music_society, beethoven)
+C: composer(beethoven)","1. all x (music_piece(x) -> written_by(x, composers))
+2. all x (music_piece(x) -> written_by(beethoven, x))
+3. music_piece(symphony_no_9)
+4. all x (orchestra(x) -> led_by(x, conductors))
+5. orchestra(vienna_music_society)
+6. premiered_by(vienna_music_society, symphony_no_9)
+7. led_by(vienna_music_society, beethoven)
+C: composer(beethoven)"
+qwen2.5:7b,30,,,,"1. If people work in student jobs on campus, then they need to earn money to help pay for their college tuition.
+2. If people order takeout frequently in college, then they work in student jobs on campus.
+3. People either order takeout frequently in college or enjoy the dining hall meals and recipes.
+4. If people enjoy the dining hall meals and recipes, then they are not picky eaters.
+5. If people enjoy the dining hall meals and recipes, then they spend a lot of their time eating and catching up with friends in the campus dining halls.
+6. If Mary works in student jobs on campus and needs to earn money to help pay for her college tuition, then Mary is neither picky nor needs to earn money to help pay for her college tuition.
+C: Mary is not a picky eater and spends a lot of her time eating and catching up with friends in the campus dining halls.","1. ∀x (StudentJobs(x) → Tuition(x))
+2. ∀x (Takeout(x) → StudentJobs(x))
+3. ∀x (Takeout(x) ∨ DiningHall(x))
+4. ∀x (DiningHall(x) → NotPicky(x))
+5. ∀x (DiningHall(x) → Eating(x))
+6. StudentJobs(mary) ∧ Tuition(mary) → ¬(NotPicky(mary) ∨ Tuition(mary))
+C: NotPicky(mary) ∧ Eating(mary)","1. all x (student_jobs(x) -> earn_money(x))
+2. all x (order_takeout_frequently(x) -> student_jobs(x))
+3. all x (order_takeout_frequently(x) | enjoy_dining_hall(x))
+4. all x (enjoy_dining_hall(x) -> -picky_eater(x))
+5. all x (enjoy_dining_hall(x) -> spend_time_eating(x))
+6. all x (student_jobs(x) & earn_money(x) -> -picky_eater(x) & spend_time_eating(x))
+7. student_jobs(mary)
+8. earn_money(mary)
+C: -picky_eater(mary) & spend_time_eating(mary)","1. all x (student_jobs(x) -> earn_money(x))
+2. all x (order_takeout_frequently(x) -> student_jobs(x))
+3. all x (order_takeout_frequently(x) | enjoy_dining_hall(x))
+4. all x (enjoy_dining_hall(x) -> -picky_eater(x))
+5. all x (enjoy_dining_hall(x) -> spend_time_eating(x))
+6. student_jobs(mary)
+7. earn_money(mary)
+C: -picky_eater(mary) & spend_time_eating(mary)"
+qwen2.5:3b,1,,same as C3,,"1. All growth companies’ stocks are volatile.
+2. If the stock price is volatile, then it is not suitable for a retirement fund.
+3. Some companies’ stocks are growth companies’ stocks.
+4. All mature companies’ stocks are suitable for a retirement fund.
+5. KO is a mature company’s stock.
+C: KO is a company stock.","1. ∀x (GrowthCompanies’Stocks(x) → PriceVolatile(x))
+2.  ∀x (PriceVolatile(x) → ¬SuitableForRetirementRund(x)) 
+3.  ∃x (Companies’Stocks(x) ∧ GrowthCompanies’Stocks(x))
+4.  ∀x (MatureCompanies’Stocks(x) → SuitableForRetirementRund(x))
+5.  MatureCompanies’Stocks(kO)
+C: Companies’Stocks(kO)","1. all x (growth_stock(x) -> volatile_stock(x))
+2. volatile_stock(x) -> -suitable_retirement(x)
+3. exists x (growth_stock(x) & company_stock(x))
+4. all x (mature_stock(x) -> suitable_retirement(x))
+5. suitable_retirement(ko)
+C: company_stock(ko)",
+qwen2.5:3b,2,,same as C3,,"1. All people who have a wedding are people who have at least one child.
+2. All people who travel to Paris for their honeymoon are people who have a wedding.
+3. All weddings that occur in July belong to people who travel to Paris for their honeymoon.
+4. Some weddings in July are well-attended.
+5. If John has at least one child, then John does not travel to Paris for his honeymoon and does not have a wedding.
+6. If John has a wedding that is well-attended, then John has a wedding in July or, if not, then John travels to Paris for their honeymoon. 
+C: John has at least one child.","1. ∀x (Wedding(x) → Child(x))
+2. ∀x (Paris(x) → Wedding(x))
+3. ∀x (July(x) → Paris(x))
+4. ∃x (July(x) ∧ WellAttended(x))
+5. Child(john) → ¬(Paris(john) ∧ Wedding(john))
+6. WellAttended(john) → July(john) ⊕ Paris(john)
+C: Child(john)","1. all x (wedding(x) -> at_least_one_child(x))
+2. all x (travel_to_paris_for_honeymoon(x) -> wedding(x))
+3. all x (wedding_in_july(x) -> wedding(x))
+4. some x (well_attended(x))
+5. john(w) -> -(travel_to_paris_for_honeymoon(w) & wedding(w))
+6. john(w) & well_attended(w) -> (wedding_in_july(w) | travel_to_paris_for_honeymoon(w))
+C: john(w)",
+qwen2.5:3b,3,,same as C3,,"1. A person is either a Grand Slam champion or an Oscar-nominated actor.
+2. All people who are Grand Slam champions are professional tennis players.
+3. All Oscar-nominated actors are celebrities.
+4. All professional tennis players are athletes.
+5. If a person is a celebrity then they are well paid.
+6. If a person is an athlete then they are famous.
+7. All well-paid people live in tax havens.
+8. If Djokovic is famous and is an athlete, then Djokovic lives in well paid.
+C: Djokovic lives in a tax haven.","1. ∀x (GrandSlamChampion(x) ⊕ OscarNominatedActor(x))
+2. ∀x (GrandSlamChampion(x) → ProfessionalTennisPlayer(x))
+3. ∀x (OscarNominatedActor(x) → Celebrity(x))
+4. ∀x (ProfessionalTennisPlayer(x) → Athlete(x))
+5. ∀x (Celebrity(x) → WellPaid(x))
+6. ∀x (Athlete(x) → Famous(x))
+7. ∀x (WellPaid(x) → LivesInTaxHaven(x))
+8. Famous(djokovic) ∧ Athlete(djokovic) → LivesInTaxHaven(djokovic)
+C: LivesInTaxHaven(djokovic)","1. all x (grand_slam_champion(x) | oscar_nominated_actor(x))
+2. all x (grand_slam_champion(x) -> professional_tennis_player(x))
+3. all x (oscar_nominated_actor(x) -> celebrity(x))
+4. all x (professional_tennis_player(x) -> athlete(x))
+5. all x (celebrity(x) -> well_paid(x))
+6. all x (athlete(x) -> famous(x))
+7. all x (well_paid(x) -> lives_in_tax_haven(x))
+8. grand_slam_champion(djokovic) -> (famous(djokovic) & athlete(djokovic) -> lives_in_tax_haven(djokovic))
+C: lives_in_tax_haven(djokovic)",
+qwen2.5:3b,4,,same as C3,,"1. If people are twins or triplets, then they spend a lot of time hanging out with and playing with their siblings.
+2. If people have siblings who are the same age, then they are twins or triplets.
+3. If people complain often about annoying siblings, then they have siblings who are the same age.
+4. If people do not live at home regularly, then they do not develop strong bonds with their family members.
+5. If people spend a lot of time hanging out with and playing with their siblings, then they often did not live at home regularly.
+6. Luke is either both a twin or triplet and develops strong bonds with his family members, or he neither is a twin or triplet nor develops strong bonds with his family members.   
+C: Luke spends a lot of time hanging out and playing with his siblings.","1. ∀x (TwinTriplet(x) → Playing(x))
+2. ∀x (SameAge(x) → TwinTriplet(x))
+3. ∀x (Complain(x) → SameAge(x))
+4. ∀x (NotHome(x) → ¬StrongBonds(x))
+5. ∀x (Playing(x) → NotHome(x))
+6. (TwinTriplet(luke) ∧ StrongBonds(luke)) ⊕ (¬TwinTriplet(luke) ∧ ¬StrongBonds(luke))
+C: Playing(luke)","1. all x (twins_or_triplets(x) & same_age_siblings(x) -> spends_a_lot_hanging_out_playing_with_siblings(x))
+2. all x (same_age_siblings(x) -> twins_or_triplets(x))
+3. all x (complains_often_about_annoying_siblings(x) -> same_age_siblings(x))
+4. all x (does_not_live_regularly_at_home(x) -> does_not_develop_strong_bonds_with_family_members(x))
+5. all x (spends_a_lot_hanging_out_playing_with_siblings(x) -> does_not_live_regularly_at_home(x))
+6. exists x (both(twins_or_triplets(x), develops_strong_bonds_with_family_members(x)) | negates_both(twins_or_triplets(x), develops_strong_bonds_with_family_members(x)) & x == luke)
+C: spends_a_lot_hanging_out_playing_with_siblings(luke)",
+qwen2.5:3b,5,,same as C3,,"1. Robert Lewandowski is a striker.
+2. [BG] Strikers are soccer players.
+3. Robert Lewandowski left Bayern Munchen.
+4. [BG] If a player left a team they no longer play for that team.
+C: Robert Lewandowski plays for Bayern Munchen.","1. IsStriker(robertLewandowski)
+2. ∀x (IsStriker(x) → IsSoccerPlayer(x))
+3. LeftTeam(robertLewandowski, bayernMunchen)
+4. ∀x ∀y (LeftTeam(x, y) → ¬PlaysForTeam(x, y))
+C: PlaysForTeam(robertLewandowski, bayernMunchen)","1. all x (striker(x) -> soccer_player(x))
+2. striker(robert_lewandowski)
+3. -(left(robert_lewandowski, bayern_munchen))
+4. all x (player(x, team(y)) -> not left(x, y) -> not player(x, y))
+C: player(robert_lewandowski, bayern_munchen)",
+qwen2.5:3b,7,,same as C3,,"1. New Vessel Press is a publishing house which specializes in translating foreign literature into English.
+2. All of New Vessel Press's published books are in English.
+3. Neapolitan Chronicles is a book published by New Vessel Press.
+4. Neapolitan Chronicles was translated from Italian.
+5. Palace of Flies is a book published by New Vessel Press.
+C: Palace of Flies was translated from Italian.","1. PublishingHouse(newvesselpress) ∧ SpecializesIn(newvessel, translatingforeignliteratureintoenglish)
+2. ∀x (Book(x) ∧ PublishedBy(x, newvesselpress) → In(x, english))
+3. Book(neapolitanchronicles) ∧ PublishedBy(neapolitanchronicles, newvesselpress)
+4. TranslatedFrom(neapolitanchronicles, italian)
+5. Book(palaceofflies) ∧ PublishedBy(palaceofflies, newvesselpress)
+C: TranslatedFrom(palaceofflies, italian)","1. all x (publishing_house(x, New_Vessel_Press) -> specializes_in_translating_foreign_literature_into_english(x))
+2. all x (publishing_house(x, New_Vessel_Press) & published_book(x) -> in_english(x))
+3. published_book(neapolitan_chronicles) & publishing_house(neapolitan_chronicles, New_Vessel_Press)
+4. translated_from_italian(neapolitan_chronicles)
+5. published_book(palace_of_flies) & publishing_house(palace_of_flies, New_Vessel_Press)
+C: translated_from_italian(palace_of_flies)",
+qwen2.5:3b,8,,,,"1. Machine Learning algorithms can be categorized as supervised learning, unsupervised learning, and reinforcement learning.
+2. Unsupervised learning doesn't require labelled data.
+3. The state-of-the-art text summarization model is trained with machine learning algorithms.
+4. Reinforcement learning is not used to train the state-of-the-art text summarization model.
+5. The Machine Learning algorithm for training text summarization model requires labelled data.
+C: Unsupervised learning is used to train the state-of-the-art text summarization model.","1. MLAlgorithm(supervisedLearning) ∨ MLAlgorithm(unsupervisedLearning) ∨ MLAlgorithm(reinforcementLearning)
+2. ¬RequireLabelledData(unsupervisedLearning)
+3. TrainTextSumModel(supervisedLearning) ∨ TrainTextSumModel(unsupervisedLearning) ∨ TrainTextSumModel(reinforcementLearning)
+4. ¬TrainTextSumModel(reinforcementLearning)
+5. ∀x ((MLAlgorithm(x) ∧ TrainTextSumModel(x)) → RequireLabelledData(x))
+C: TrainTextSumModel(unsupervisedLearning)","1. all x (MachineLearning(x) -> (supervised(x) | unsupervised(x) | reinforcement(x)))
+2. unsupervised(x) -> -labelled(x)
+3. MachineLearning(text_summarization_model) & labelled(text_summarization_model) -> supervised(text_summarization_model) | unsupervised(text_summarization_model) | reinforcement(text_summarization_model)
+4. reinforcement(text_summarization_model) -> -labelled(text_summarization_model)
+5. MachineLearning(text_summarization_model) & labelled(text_summarization_model) -> supervised(text_summarization_model) | unsupervised(text_summarization_model) | reinforcement(text_summarization_model)
+C: unsupervised(text_summarization_model)","1. all x (MachineLearning(x) -> (supervised(x) | unsupervised(x) | reinforcement(x)))
+2. unsupervised(x) -> -labelled(x)
+3. all x (MachineLearning(x) & labelled(x) -> (supervised(x) | unsupervised(x) | reinforcement(x)))
+4. reinforcement(x) -> -labelled(x)
+5. all x (MachineLearning(x) & labelled(x) -> (supervised(x) | unsupervised(x) | reinforcement(x)))
+C: unsupervised(text_summarization_model)"
+qwen2.5:3b,9,,same as C3,,"1. [BG] There are four seasons in a year: Spring, Summer, Fall, and Winter.
+2. All students who want to have a long vacation love summer the most.
+3. Emma's favorite season is summer.
+4. Mia's favorite season is not the same as Emma's. 
+5. James wants to have a long vacation.
+C: James's favorite season is summer.","1. Season(spring) ∨ Season(summer) ∨ Season(fall) ∨ Season(winter)
+2. ∀x (WantlongVacation(x) → Love(x, summer))
+3. Love(emma, summer)
+4. ¬Love(mia, emma)
+5. WantlongVacation(james)
+C: Love(james, summer)","1. all x (season(x) & bg(x) -> four_seasons(x))
+2. all x (student(x) & want_long_vacation(x) -> love_summer_most(x, summer(x)))
+3. favorite_season(emma, summer)
+4. -(love_same_season(mia, emma))
+5. want_long_vacation(james)
+C: love_summer_most(james, summer)",
+qwen2.5:3b,10,,,,"1. Monkeypox is an infectious disease caused by the monkeypox virus.
+2. Monkeypox virus can occur in certain animals, including humans.
+3. Humans are mammals.
+4. Mammals are animals.
+5. Symptons of Monkeypox include fever, headache, muscle pains, feeling tired, and so on.
+6. People feel tired when they get a glu.
+C: There is an animal.","1. ∃x (OccurMonkeypoxVirus(x) ∧ GetMonkeypox(x))
+2. ∃x (Animal(x) ∧ OccurMonkeypoxVirus(x))
+3. ∀x (Human(x) → Mammal(x))
+4. ∀x (Mammal(x) → Animal(x))
+5. ∃x (GetMonkeypox(x) ∧ (Fever(x) ∨ Headache(x) ∨ MusclePain(x) ∨ Tired(x)))
+6. ∀x (Human(x) ∧ Flu(x) → Tired(x))
+C: ∃x (Animal(x))","1. all x (monkeypox(x) -> infectious(x))
+2. all x (monkeypox_virus(x) -> in_certain_animals(x, humans))
+3. all x (mammal(x) -> animal(x))
+4. all x (human(x) -> mammal(x))
+5. all x (monkeypox(x) -> tired(x))
+6. all x (glu(x) -> tired(x))
+C: exists x animal(x)","1. all x (monkeypox(x) -> infectious(x))
+2. all x (monkeypox_virus(x) -> in_certain_animals(x, humans))
+3. all x (mammal(x) -> animal(x))
+4. all x (human(x) -> mammal(x))
+5. all x (monkeypox(x) -> tired(x))
+6. all x (glu(x) -> tired(x))
+C: exists x (animal(x) & tired(x))"
+qwen2.5:3b,12,,same as C3,,"1. No digital media are analog.
+2. Every printed text is analog.
+3. All streaming services are digital.
+4. If an object is a hardcover book then it is printed text.
+5. If 1984 is a streaming service, then 1984 is a hardcover book.
+C: 1984 is a streaming service.","1. ∀x (Digital(x) → ¬Analog(x))
+2. ∀x (PrintedText(x) → Analog(x))
+3. ∀x (StreamingService(x) → Digital(x))
+4. ∀x (HardcoverBook(x) → PrintedText(x))
+5. StreamingService(y1984) → HardcoverBook(y1984)
+C: StreamingService(y1984)","1. all x (digital(x) -> -analog(x))
+2. all x (printed(x) -> analog(x))
+3. all x (streaming(x) -> digital(x))
+4. all x (hardcover(x) -> printed(x))
+5. 1984(streaming(1984) -> hardcover(1984))
+C: streaming(1984)",
+qwen2.5:3b,13,,,,"1. All mammals are animals.
+2. All monkeys are mammals. 
+3. An animal is either a monkey or a bird.
+4. All birds fly.
+5. All animals breathe.
+6. If something can fly, then it has wings.
+7. If Rock is neither a fly nor a bird, then Rock neither flies nor breathes.
+C: Rock does not have wings.","1. ∀x  (Mammal (x)→  Animal (x))
+2. ∀x  (Monkey (x)→  Mammal (x))
+3. ∀x ( Monkey (x) ∨  Bird (x))
+4. ∀x  (Bird (x)→  Fly (x))
+5. ∀x  (Animal (x)→  Breathe (x))
+6. ∀x  (Fly (x)→  HaveWings (x))
+7. ¬ Fly (rock) ∧ ¬ Bird (rock) → ¬ Fly (rock) ∧ ¬ Breathe (rock) 
+C: ¬ HaveWings(rock)","1. all x (mammal(x) -> animal(x))
+2. all x (monkey(x) -> mammal(x))
+3. all x (animal(x) -> (monkey(x) | bird(x)))
+4. all x (bird(x) -> fly(x))
+5. all x (animal(x) -> breathe(x))
+6. all x (fly(x) -> has_wings(x))
+7. all x (-(fly(x) | bird(x)) -> -(has_wings(x)) | -(breathe(x)))
+C: -(has_wings(rk))","1. all x (mammal(x) -> animal(x))
+2. all x (monkey(x) -> mammal(x))
+3. all x (animal(x) -> (monkey(x) | bird(x)))
+4. all x (bird(x) -> fly(x))
+5. all x (animal(x) -> breathe(x))
+6. all x (fly(x) -> has_wings(x))
+7. all x (-(fly(x) | bird(x)) -> -(has_wings(x)) & -(breathe(x)))
+C: -(has_wings(rk))"
+qwen2.5:3b,15,,same as C3,,"1. Ailton Silva, born in 1995, is commonly known as Ailton.
+2. Ailton is a football player who was loaned out to Braga.
+3. Ailton Silva is a Brazillian footballer who plays for Nautico.
+4. Nautico is a football club along with Braga.
+5. Fluminense is a football club.
+C: Ailton was not loaned out to a football club.","1. BornIn(ailtonsilva, y1995) ∧ CommonlyKnownAs(ailtonsilva, ailton)
+2. FootballPlayer(ailton) ∧ LoanedTo(ailton, braga)
+3. Brazilian(ailtonsilva) ∧ Footballplayer(ailtonsilva) ∧ PlaysFor(ailtonsilva, nautico)
+4. FootballClub(nautico) ∧ FootballClub(braga)
+5. FootballClub(fluminense)
+C: ∀x (FootballClub(x) → ¬LoanedTo(ailton, x))","1. all x (person(x) -> known_as(x, ailton))
+2. all x (person(x) -> born_in(x, 1995) -> known_as(x, ailton))
+3. all x (person(x) -> football_player(x) -> loaned_out_to(x, braga))
+4. all x (person(x) -> football_player(x) -> brazilian(x) -> plays_for(x, nautico))
+5. all x (person(x) -> football_club(x) -> nautico(x) -> football_club(x, nautico))
+6. all x (person(x) -> football_club(x) -> braga(x) -> football_club(x, braga))
+7. all x (person(x) -> football_club(x) -> fluminense(x) -> football_club(x, fluminense))
+C: not loaned_out_to(ilton, club)",
+qwen2.5:3b,16,,,,"1. If George likes music, he wants to compose.
+2. If George has access to a program, he can compose.
+3. If George can compose and wants to compose, he will compose.
+C: If George will not compose, George can not compose.","1. LikesMusic(george) → WantsToCompose(george)
+2. AccesstoProgram(george) → CanCompose(george)
+3. (WantsToCompose(george) ∧ CanCompose(george)) → WillCompose(george)
+C: ¬WantsToCompose(george) → ¬WillCompose(george)","1. all x (likes_music(george, x) -> wants_to_compose(george))
+2. all x (has_access_to_program(george, x) -> can_compose(george, x))
+3. all x (can_compose(george, x) & wants_to_compose(george) -> will_compose(george, x))
+C: not_will_compose(george, x) -> not_can_compose(george, x)","1. all x (likes_music(george, x) -> wants_to_compose(george))
+2. all x (has_access_to_program(x) -> can_compose(george, x))
+3. all x (can_compose(george, x) & wants_to_compose(george) -> will_compose(george, x))
+C: not_will_compose(george, x) -> not_can_compose(george, x)"
+qwen2.5:3b,18,,same as C3,,"1. There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild
+2. turkey, Rio Grande wild turkey, and Ocellated wild turkey.
+3. Tom is not an Eastern wild turkey.
+4. Tom is not an Osceola wild turkey.
+5. Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.
+6. Tom is a wild turkey.
+C: Tom is an Ocellated wild turkey.","1. ∀x (WildTurkey(x) → (Eastern(x) ∨ Osceola(x) ∨ Goulds(x) ∨ Merriams(x) ∨ Riogrande(x) ∨ Ocellated(x)))
+2. ¬(WildTurkey(tom) ∧ Eastern(tom))
+3. ¬(WildTurkey(tom) ∧ Osceola(tom))
+4. WildTurkey(tom) → ¬(Goulds(tom) ∨ Merriams(tom) ∨ Riogrande(tom))
+5. WildTurkey(tom)
+C: Ocellated(tom)","1. all x (wild_turkey(x) -> (eastern_wild_turkey(x) | osceola_wild_turkey(x) | goulds_wild_turkey(x) | merriam_wild_turkey(x) | rio_grande_wild_turkey(x) | ocellated_wild_turkey(x)))
+2. -(wild_turkey(tom) -> eastern_wild_turkey(tom))
+3. -(wild_turkey(tom) -> osceola_wild_turkey(tom))
+4. -(wild_turkey(tom) -> (goulds_wild_turkey(tom) | merriam_wild_turkey(tom) | rio_grande_wild_turkey(tom)))
+5. wild_turkey(tom)
+6. wild_turkey(tom) -> ocellated_wild_turkey(tom)
+C: ocellated_wild_turkey(tom)",
+qwen2.5:3b,19,,same as C3,,"1. Breeding back is a form of artificial selection by the deliberate selective breeding of domestic animals.
+2. Heck cattle were bred-back in the 1920s to resemble the aurochs.
+3. [BG] Heck cattle are animals.
+4. [BG] Aurochs are animals.
+5. Some animals to be bred-back resemble animals that are extinct.
+C: Some Heck cattle are artificially selected.","1. ∀x ∀y (BreedingBack(x, y) → ArtificiallySelect(x))
+2. ∃x ∃y (HeckCattle(x) ∧ Aurochs(y) ∧ BreedingBack(x, y))
+3. ∀x (HeckCattle(x) → Animal(x))
+4. ∀x (Aurochs(x) → Animal(x))
+5. ∃x ∃y (Animal(x) ∧ Animal(y) ∧ BreedingBack(x, y) ∧ Extinct(y))
+C: ∃x (HeckCattle(x) ∧ ArtificiallySelect(x))","1. all x (BG(x) -> animal(x))
+2. all x (BreedingBack(x) -> artificialSelection(x))
+3. animal(heckCattle)
+4. animal(aurochs)
+5. some x (resemble(x, extinct) & animal(x))
+6. BreedingBack(heckCattle)
+7. some x (resemble(x, extinct) & animal(x))
+C: some x (BreedingBack(x) & artificialSelection(x))",
+qwen2.5:3b,20,,same as C3,,"1. Heinrich Scmidt was a Nazi German politician. 
+2. Heeinrich Scmidt was also a member of the Prussian State Parliament and the Nazi Reichstag.
+C: No politicans are part of the Nazi Reichstag.","1. From(heinrichScmidt, naziGermany) ∧ Politician(heinrichScmidt)
+2. Member(heinrichScmidt, prussianStateParliament) ∧ Member(heinrichScmidt, naziReichstag)
+C: ∀x (Politician(x) → ¬Member(x, naziReichstag))","1. all x (NaziGermanPolitician(x, HeinrichScmidt) -> NaziReichstagMember(x, HeinrichScmidt))
+2. NaziGermanPolitician(HeinrichScmidt, HeinrichScmidt)
+3. NaziReichstagMember(HeinrichScmidt, HeinrichScmidt)
+4. PrussianStateParliamentMember(HeinrichScmidt, HeinrichScmidt)
+C: no x (Politician(x) & NaziReichstagMember(x, HeinrichScmidt))",
+qwen2.5:3b,21,,same as C3,,"1. If people work in student jobs on campus, then they need to earn money to help pay for their college tuition.
+2. If people order takeout frequently in college, then they work in student jobs on campus.
+3. People either order takeout frequently in college or enjoy the dining hall meals and recipes.
+4. If people enjoy the dining hall meals and recipes, then they are not picky eaters.
+5. If people enjoy the dining hall meals and recipes, then they spend a lot of their time eating and catching up with friends in the campus dining halls.
+6. If Mary works in student jobs on campus and needs to earn money to help pay for her college tuition, then Mary is neither picky nor needs to earn money to help pay for her college tuition.
+C: Mary needs to earn money to help pay for her college tuition.","1. ∀x (StudentJobs(x) → Tuition(x))
+2. ∀x (Takeout(x) → StudentJobs(x))
+3. ∀x (Takeout(x) ∨ DiningHall(x))
+4. ∀x (DiningHall(x) → NotPicky(x))
+5. ∀x (DiningHall(x) → Eating(x))
+6. StudentJobs(mary) ∧ Tuition(mary) → ¬(NotPicky(mary) ∨ Tuition(mary))
+C: Tuition(mary)","1. all x (student_job(x) -> money(x, tuition(x)))
+2. all x (takeout_order(x) -> student_job(x))
+3. or x (takeout_order(x) | dining_hall_meals(x))
+4. all x (dining_hall_meals(x) -> not_picky(x))
+5. all x (dining_hall_meals(x) -> time_eating(x) & friends(x))
+6. all x (student_job(x) & money(x, tuition(x)) -> not_picky(x) & not_money(x, tuition(x)))
+7. money(mary, tuition(mary))
+C: money(mary, tuition(mary))",
+qwen2.5:3b,22,,same as C3,,"1. All aliens are extraterrestrial.
+2. If someone is from Mars, then they are aliens.
+3. No extraterrestrial is human.
+4. Everyone from Earth is a human.
+5. Marvin cannot be from Earth and from Mars.
+6. If Marvin is not from Earth, then Marvin is an extraterrestrial.
+C: Marvin is an alien.","1. ∀x (Alien(x) → Extraterrestrial(x))
+2. ∀x (FromMars(x) → Alien(x))
+3. ∀x (Extraterrestrial(x) → ¬Human(x))
+4. ∀x (FromEarth(x) → Human(x))
+5. ¬FromEarth(marvin) ∧ ¬FromMars(marvin)
+6. ¬FromEarth(marvin) → Extraterrestrial(marvin)
+C: Alien(marvin)","1. all x (alien(x) -> extraterrestrial(x))
+2. from_mars(x) -> alien(x)
+3. all x (extraterrestrial(x) -> not human(x))
+4. all x (from_earth(x) -> human(x))
+5. -(from_earth(marvin) & from_mars(marvin))
+6. not from_earth(marvin) -> extraterrestrial(marvin)
+C: alien(marvin)",
+qwen2.5:3b,23,,same as C3,,"1. All Romance languages are Indo-European languages.
+2. The Romance languages are a language family.
+3. All languages within a language family are related to each other.
+4. French and Spanish are both Romance languages.
+5. German is related to Spanish.
+6. Basque is not related to any other language.
+C: German is a Romance language.","1. ∀x (RomanceLanguage(x) → IndoEuropeanLanguage(x))
+2. ∀x (RomanceLanguage(x) → MemberOf(x, romancefamily))
+3. ∀x ∀y ∀z ((MemberOf(x, z) ∧ MemberOf(y, z)) → (Related(x, y) ∧ Related(y, x)))
+4. RomanceLanguage(french) ∧ RomanceLanguage(spanish)
+5. Related(german, spanish)
+6. ∀x (¬Related(basque, x))
+C: RomanceLanguage(german)","1. all x (Romance(x) -> IndoEuropean(x))
+2. language_family(Romance)
+3. all x all y (Romance(x) & Romance(y) -> related(x, y))
+4. Romance(french)
+5. Romance(spanish)
+6. related(french, spanish)
+7. related(spanish, german)
+8. not related(spanish, basque)
+C: Romance(german)",
+qwen2.5:3b,24,,same as C3,,"1. All Romance languages are Indo-European languages.
+2. The Romance languages are a language family.
+3. All languages within a language family are related to each other.
+4. French and Spanish are both Romance languages.
+5. German is related to Spanish.
+6. Basque is not related to any other language.
+C: Basque is a Romance language.","1. ∀x (RomanceLanguage(x) → IndoEuropeanLanguage(x))
+2. ∀x (RomanceLanguage(x) → MemberOf(x, romancefamily))
+3. ∀x ∀y ∀z ((MemberOf(x, z) ∧ MemberOf(y, z)) → (Related(x, y) ∧ Related(y, x)))
+4. RomanceLanguage(french) ∧ RomanceLanguage(spanish)
+5. Related(german, spanish)
+6. ∀x (¬Related(basque, x))
+C: RomanceLanguage(basque)","1. all x (Romance(x) -> IndoEuropean(x))
+2. language_family(Romance)
+3. all x all y (language_family(x) & language_family(y) & related(x, y) -> related(x, y))
+4. Romance(french) & Romance(spanish)
+5. related(french, spanish) & related(spanish, german)
+6. not related(Basque, x)
+C: Romance(Basque)",
+qwen2.5:3b,25,,same as C3,,"1. Natural language processing tasks can be categorized as either language generation task or language understanding task.
+2. If the output of a natural language processing task is a text sequence, then it is a language generation task.
+3. Machine translation is a natural language processing task.
+4. The output of machine translation is a text sequence.
+C: Machine translation is a language generation task.","1. ∀x (NLP(x) → NLG(x) ⊕ NLU(x))
+2. ∀x (NLP(x) ∧ OutputSequence(x) → NLG(x))
+3. NLP(machineTranslation)
+4. OutputSequence(machineTranslation)
+C: NLG(machineTranslation)","1. all x (natural_language_processing_task(x) -> (language_generation_task(x) | language_understanding_task(x)))
+2. all x (language_generation_task(x) <-> language_output_text_sequence(x))
+3. natural_language_processing_task(machine_translation)
+4. language_output_text_sequence(machine_translation)
+C: language_generation_task(machine_translation)",
+qwen2.5:3b,27,,same as C3,,"1. There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild
+2. turkey, Rio Grande wild turkey, and Ocellated wild turkey.
+3. Tom is not an Eastern wild turkey.
+4. Tom is not an Osceola wild turkey.
+5. Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.
+6. Tom is a wild turkey.
+C: Tom is an Eastern wild turkey.","1. ∀x (WildTurkey(x) → (Eastern(x) ∨ Osceola(x) ∨ Goulds(x) ∨ Merriams(x) ∨ Riogrande(x) ∨ Ocellated(x)))
+2. ¬(WildTurkey(tom) ∧ Eastern(tom))
+3. ¬(WildTurkey(tom) ∧ Osceola(tom))
+4. WildTurkey(tom) → ¬(Goulds(tom) ∨ Merriams(tom) ∨ Riogrande(tom))
+5. WildTurkey(tom)
+C: Eastern(tom)","1. all x (wild_turkey(x) -> (eastern_wild_turkey(x) | osceola_wild_turkey(x) | goulds_wild_turkey(x) | merriam_wild_turkey(x) | rio_grande_wild_turkey(x) | ocellated_wild_turkey(x)))
+2. -(wild_turkey(tom) -> eastern_wild_turkey(tom))
+3. -(wild_turkey(tom) -> osceola_wild_turkey(tom))
+4. -(wild_turkey(tom) -> (goulds_wild_turkey(tom) | merriam_wild_turkey(tom) | rio_grande_wild_turkey(tom)))
+5. wild_turkey(tom)
+C: eastern_wild_turkey(tom)",
+qwen2.5:3b,28,,same as C3,,"1. If people perform in school talent shows often, then they attend and are very engaged with school events.
+2. People either perform in school talent shows often or are inactive and disinterested members of their community.
+3. If people chaperone high school dances, then they are not students who attend the school.
+4. All people who are inactive and disinterested members of their community chaperone high school dances.
+5. All young children and teenagers who wish to further their academic careers and educational opportunities are students who attend the school.
+6. Bonnie either both attends and is very engaged with school events and is a student who attends the school, or she neither attends and is very engaged with school events nor is a student who attends the school. 
+C: Bonnie performs in school talent shows often.","1. ∀x (TalentShows(x) → Engaged(x))
+2. ∀x (TalentShows(x) ∨ Inactive(x))
+3. ∀x (Chaperone(x) → ¬Students(x))
+4. ∀x (Inactive(x) → Chaperone(x))
+5. ∀x (AcademicCareer(x) → Students(x))
+6. (Engaged(bonnie) ∧ Students(bonnie)) ⊕ (¬Engaged(bonnie) ∧ ¬Students(bonnie))
+C: Engaged(bonnie)","1. all x (talent_show_performer(x) -> school_events_engaged(x))
+2. all x (talent_show_performer(x) | community_inactive(x))
+3. all x (chaperone_dance(x) -> not_student(x))
+4. all x (community_inactive(x) -> chaperone_dance(x))
+5. all x (young_child(x) & academic_wish(x) -> student(x))
+6. all x (young_child(x) & student(x) -> school_attend(x))
+7. all x (young_child(x) & student(x) & school_attend(x) -> talent_show_performer(x) | school_events_engaged(x))
+C: talent_show_performer(bonnie)",
+qwen2.5:3b,29,,same as C3,,"1. Symphony No. 9 is a music piece.
+2. Composers write music pieces.
+3. Beethoven wrote Symphony No. 9.
+4. Vienna Music Society premiered Symphony No. 9.
+5. Vienna Music Society is an orchestra.
+6. Beethoven leads the Vienna Music Society.
+7. Orchestras are led by conductors.
+C: Beethoven is a composer.","1. MusicPiece(symphony9)
+2. ∀x ∀y ((MusicPiece(x) ∧ Writtenby(x, y)) → Composer(y))
+3. Writtenby(symphony9, beethoven)
+4. Premiered(viennamusicsociety, symphony9)
+5. Orchestra(viennamusicsociety)
+6. Lead(beethoven, viennamusicsociety)
+7. ∀x ∀y ((Orchestra(x) ∧ Lead(y, x)) → Conductor(y))
+C: Composer(beethoven)","1. all x (music_piece(x) -> all y (x == y))
+2. all x (music_piece(x) -> writes(x, x))
+3. writes(beethoven, music_piece(beethoven_no_9))
+4. music_piece(beethoven_no_9) -> music_piece(wien_musikgesellschaft_beethoven_no_9)
+5. wien_musikgesellschaft_beethoven_no_9 -> orchestra(wien_musikgesellschaft_beethoven_no_9)
+6. wien_musikgesellschaft_beethoven_no_9 -> leader(wien_musikgesellschaft_beethoven_no_9, beethoven)
+7. all x (orchestra(x) -> leader(x, conductor(x)))
+C: writes(beethoven, x) & human(beethoven)",
+qwen2.5:3b,30,,same as C3,,"1. If people work in student jobs on campus, then they need to earn money to help pay for their college tuition.
+2. If people order takeout frequently in college, then they work in student jobs on campus.
+3. People either order takeout frequently in college or enjoy the dining hall meals and recipes.
+4. If people enjoy the dining hall meals and recipes, then they are not picky eaters.
+5. If people enjoy the dining hall meals and recipes, then they spend a lot of their time eating and catching up with friends in the campus dining halls.
+6. If Mary works in student jobs on campus and needs to earn money to help pay for her college tuition, then Mary is neither picky nor needs to earn money to help pay for her college tuition.
+C: Mary is not a picky eater and spends a lot of her time eating and catching up with friends in the campus dining halls.","1. ∀x (StudentJobs(x) → Tuition(x))
+2. ∀x (Takeout(x) → StudentJobs(x))
+3. ∀x (Takeout(x) ∨ DiningHall(x))
+4. ∀x (DiningHall(x) → NotPicky(x))
+5. ∀x (DiningHall(x) → Eating(x))
+6. StudentJobs(mary) ∧ Tuition(mary) → ¬(NotPicky(mary) ∨ Tuition(mary))
+C: NotPicky(mary) ∧ Eating(mary)","1. all x (student_job(x) & work_in(x) -> needs_money(x))
+2. all x (takeout_order(x) & frequent(x) -> student_job(x))
+3. all x (takeout_order(x) | dining_hall_meals(x))
+4. all x (dining_hall_meals(x) -> not_picky(x))
+5. all x (dining_hall_meals(x) -> time_eating_friends(x))
+6. all x (student_job(x) & needs_money(x) -> not_picky(x) & not_needs_money(x))
+C: not_picky(mary) & time_eating_friends(mary)",
